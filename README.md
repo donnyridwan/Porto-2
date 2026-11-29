@@ -35,6 +35,28 @@ node tools/serve.mjs site 3000      # clean URLs, like the original (/projects/v
   (generated from the home layout with their own headline and sections). Also used by project pages and "Let's Talk".
 * Mobile hamburger menu works (full-height menu, cross icon), matching the original's behaviour.
 
+## CMS (admin)
+
+Open **https://donnyridwan.github.io/Porto-2/admin/** and sign in with your username and password.
+
+* **First time:** the admin asks for a fine-grained GitHub token (repository *Porto-2* only, permission
+  *Contents: Read and write*, optional *Actions: Read-only* for the publish status) and lets you choose a username and
+  password. The token is stored encrypted with that password (PBKDF2-SHA256 600k → AES-256-GCM) in `site/cms/auth.json`;
+  only someone who knows the password can use it. Forgot the password? Use "Atur ulang" with a token again.
+* **Editing:** sidebar with all projects (drag to reorder, ⋯ to delete, ＋ to add), cover image, title, properties
+  (category, client, year, industry, result, summary, show on Home, URL) and a Notion-style block editor
+  (BlockNote): `/` command menu, drag handles, headings and toggle headings, bullet / numbered / to-do / toggle lists,
+  quotes, callouts, code blocks with syntax highlighting, tables (merge cells, colours), images / video / audio / files
+  (uploaded to `site/uploads/`), dividers, text colours and highlights, links, emoji (`:`), markdown shortcuts, undo/redo.
+  Changes are kept as a draft in the browser until you press **Publish**.
+* **Publish:** one commit to `main` with `content/projects.json` and `content/projects/<slug>.json|.html`;
+  the GitHub Actions workflow (`.github/workflows/publish.yml`) rebuilds the site and deploys it to `gh-pages`
+  (live in ~1–2 minutes).
+
+Source: `admin/` (Vite + React + BlockNote), built into `site/admin/` with `cd admin && npm ci && npx vite build`.
+Local testing without GitHub: `node admin/mock-github.mjs <copy-of-repo> 4010` and open the admin with
+`?api=http://127.0.0.1:4010&raw=http://127.0.0.1:4010/raw` (token `test-token`).
+
 ## Content
 
 `tools/content.py` (run after `tools/customize.py`) replaces the template copy with Donny Ridwan Setiawan's CV:
@@ -42,7 +64,8 @@ hero, projects (5 case studies with new slugs), experience, process, services, a
 titles/meta/canonical URLs. Only CV facts are used; the template photos remain as placeholders for real project images.
 It also restores three SVG icons Framer injects at runtime (`tools/svg-symbols.html`: section-label arrow, stars, play).
 
-Full rebuild: `python3 tools/build.py && python3 tools/customize.py && python3 tools/content.py`
+Full rebuild: `python3 tools/build.py && python3 tools/customize.py && python3 tools/content.py && python3 tools/cms.py`
+(`tools/cms.py` renders `content/` — project pages, cards and Next links — and runs in CI on every publish.)
 
 ## Publish
 

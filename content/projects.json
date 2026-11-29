@@ -1,0 +1,64 @@
+{
+  "projects": [
+    {
+      "slug": "saas-platform-redesign",
+      "title": "SaaS Platform — End-to-End UX Redesign",
+      "category": "SaaS / Product Design",
+      "client": "Gandaria Studio",
+      "year": "2024 – Present",
+      "industry": "SaaS",
+      "result": "+20% user retention",
+      "summary": "An end-to-end UX redesign of a SaaS platform. I found where users got stuck, reworked the core flows, and prototyped and tested the fixes in Figma before handoff — lifting user retention by 20% and task completion by 15%.",
+      "cover": "assets/EU0e4k2UvOWdh9yuLre8tYKwlqY.avif",
+      "featured": true
+    },
+    {
+      "slug": "fintech-mobile-app",
+      "title": "Fintech Mobile App — Design & Prototyping",
+      "category": "Fintech / Mobile App",
+      "client": "Gandaria Studio",
+      "year": "2024 – Present",
+      "industry": "Fintech",
+      "result": "+30% app downloads",
+      "summary": "Designed and prototyped a fintech mobile app, then iterated on it with user feedback. Each round of changes removed friction from the experience, and the feedback-driven iterations drove a 30% increase in downloads.",
+      "cover": "assets/tfsxehVgfNQ7YsAF744gwIh4LUA.avif",
+      "featured": true
+    },
+    {
+      "slug": "event-tracking-app",
+      "title": "Event Tracking App — F1 Event & Hajj 2025",
+      "category": "Events / Mobile App",
+      "client": "Tappifyd, Jeddah",
+      "year": "2024 – 2026",
+      "industry": "Events & Operations",
+      "result": "Used at Hajj 2025",
+      "summary": "Led product design of a participant-tracking app for an F1-related event, which was later used during Hajj 2025. I turned complex operational requirements into user flows, wireframes, prototypes and production-ready UI.",
+      "cover": "assets/2cYs6XdN76PJd7ZFmKzOwBhwNA.avif",
+      "featured": true
+    },
+    {
+      "slug": "ecommerce-conversion",
+      "title": "E-Commerce — Conversion Rate Optimization",
+      "category": "E-Commerce / CRO",
+      "client": "Gandaria Studio",
+      "year": "2024 – Present",
+      "industry": "E-Commerce",
+      "result": "+25% conversion rate",
+      "summary": "Worked with engineering and marketing on CRO-focused UX changes for an e-commerce platform: clearer hierarchy, stronger calls to action and simpler navigation. The result was a 25% increase in conversion rate.",
+      "cover": "assets/pjxI5M0LWPFJAo2Vcwx6EsJ4JQ.avif",
+      "featured": true
+    },
+    {
+      "slug": "b2b-platform",
+      "title": "Multi-Sector B2B Platform — MVP Redesign",
+      "category": "Healthcare, Hospitality & More",
+      "client": "Tappifyd, Jeddah",
+      "year": "2024 – 2026",
+      "industry": "Healthcare, Hospitality & More",
+      "result": "MVP to multi-sector platform",
+      "summary": "Redesigned an MVP into a multi-sector B2B platform for hospitals, hotels and other industries, with reusable UI patterns, components and responsive standards that hold up across very different workflows.",
+      "cover": "assets/Lz5HvNlsTCijXrOwyKlbXSRvFGc.avif",
+      "featured": false
+    }
+  ]
+}
