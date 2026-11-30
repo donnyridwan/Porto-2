@@ -128,8 +128,10 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 .rc-intro { max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
 .rc-intro p { --framer-paragraph-spacing: 0px; }
 .rc-intro p { margin: 0; }
-/* body grey #767676 = lightest grey that still passes WCAG AA (4.5:1) on white; names and links black, same weight as the text */
+/* body grey #767676 = lightest grey that still passes WCAG AA (4.5:1) on white; names and links black at 450, a touch heavier than the 400 text */
 .rc-intro p { color: #767676 !important; --framer-text-color: #767676; }
-.rc-intro a, .rc-intro .rc-intro-name { color: #000; font-weight: inherit; text-decoration: none; }
+@font-face { font-family: "Inter Intro"; src: url("vendor/inter-var-latin.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+.rc-intro p { font-family: "Inter Intro", "Inter", sans-serif !important; --framer-font-family: "Inter Intro", "Inter", sans-serif; }
+.rc-intro a, .rc-intro .rc-intro-name { color: #000; font-weight: 450; text-decoration: none; }
 .rc-intro a { border-bottom: 1px solid #b5b5b5; transition: border-color .2s; }
 .rc-intro a:hover { border-bottom-color: #000; }
