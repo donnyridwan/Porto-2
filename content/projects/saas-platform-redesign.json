@@ -1,34 +1,541 @@
 [
  {
+  "id": "875b6ddb-6c9d-4518-a7c5-db5a408104ed",
   "type": "image",
   "props": {
+   "textAlignment": "left",
+   "backgroundColor": "default",
+   "name": "",
    "url": "assets/EU0e4k2UvOWdh9yuLre8tYKwlqY.avif",
    "caption": "",
-   "name": ""
-  }
+   "showPreview": true
+  },
+  "children": []
  },
  {
+  "id": "531ec1a1-6d4b-4a1b-90eb-40514b745355",
+  "type": "heading",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left",
+   "level": 2,
+   "isToggleable": false
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Overview",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "ce0e6c06-a7de-4929-9dc0-088aaeda03af",
+  "type": "paragraph",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Gandaria Studio asked me to take an existing SaaS platform from ",
+    "styles": {}
+   },
+   {
+    "type": "text",
+    "text": "\"it works\"",
+    "styles": {
+     "bold": true
+    }
+   },
+   {
+    "type": "text",
+    "text": " to ",
+    "styles": {}
+   },
+   {
+    "type": "text",
+    "text": "\"people keep using it\"",
+    "styles": {
+     "bold": true
+    }
+   },
+   {
+    "type": "text",
+    "text": ". I owned the UX end to end, from research to the Figma prototype the engineers built from.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "3fb55d16-96cd-4292-85b7-5cd5229418d4",
+  "type": "heading",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left",
+   "level": 2,
+   "isToggleable": false
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "The problem",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "546d59e5-a574-4f70-8b17-db1d82eaa1d6",
+  "type": "paragraph",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Users signed up, then dropped off before they reached the value of the product. The data and the session recordings pointed to the same places:",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "e94e8cc5-ab02-429f-a001-e80322e7f99c",
+  "type": "bulletListItem",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Core flows had too many steps and unclear next actions.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "8cc8b663-d9c5-467b-ab6d-d4de592c0c12",
+  "type": "bulletListItem",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Key settings were buried, so users asked support instead of finishing on their own.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "b827c245-cbfe-4193-9c44-ec5bc96f877f",
+  "type": "bulletListItem",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Screens were inconsistent, which made every task feel new.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "6059306b-8910-479c-abd9-41a5d74459b5",
   "type": "image",
   "props": {
+   "textAlignment": "left",
+   "backgroundColor": "default",
+   "name": "",
    "url": "assets/70C6CvNopdm7sbKhp2i3jGzvS2E.avif",
-   "caption": "",
-   "name": ""
-  }
+   "caption": "Mapping where users got stuck in the core flows",
+   "showPreview": true
+  },
+  "children": []
  },
  {
+  "id": "7c71881a-f8df-48de-beb6-4be03eb327b3",
+  "type": "heading",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left",
+   "level": 2,
+   "isToggleable": false
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "What I did",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "6c48a48e-c588-44b5-8c7c-26aae61ce938",
+  "type": "numberedListItem",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Found the drop-off points",
+    "styles": {
+     "bold": true
+    }
+   },
+   {
+    "type": "text",
+    "text": " with analytics and user feedback.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "f020e443-b0fe-4281-9b5a-8fd6d8086771",
+  "type": "numberedListItem",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Reworked the core flows",
+    "styles": {
+     "bold": true
+    }
+   },
+   {
+    "type": "text",
+    "text": " with fewer steps and one clear action per screen.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "507d5aa2-ffc7-4d89-905f-a094c2668e31",
+  "type": "numberedListItem",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Prototyped and tested in Figma",
+    "styles": {
+     "bold": true
+    }
+   },
+   {
+    "type": "text",
+    "text": " before handoff, then fixed what testing surfaced.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "e1647c68-789e-4d26-8b23-21361ec3e45e",
+  "type": "numberedListItem",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Handed off",
+    "styles": {
+     "bold": true
+    }
+   },
+   {
+    "type": "text",
+    "text": " a component-based design that the team could build without guessing.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "0dcea4cd-dfe0-4865-9fcb-78ec6e5f2a8d",
+  "type": "callout",
+  "props": {
+   "textAlignment": "left",
+   "textColor": "default",
+   "backgroundColor": "default",
+   "emoji": "💡"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Testing the prototype before handoff caught the problems while they were still cheap to fix in Figma.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "bd24686a-a0f3-42e9-8d6c-2a4ad1a7af9a",
   "type": "image",
   "props": {
+   "textAlignment": "left",
+   "backgroundColor": "default",
+   "name": "",
    "url": "assets/0xkPjkIOSE5NUlDpcjmTYPTpbJM.avif",
    "caption": "",
-   "name": ""
-  }
+   "showPreview": true
+  },
+  "children": []
  },
  {
+  "id": "64c7473e-9514-4499-9f74-500128fb74ef",
+  "type": "heading",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left",
+   "level": 2,
+   "isToggleable": false
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Results",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "a2297b1e-0369-4bd6-aeaa-64ef5ce655c9",
+  "type": "table",
+  "props": {
+   "textColor": "default"
+  },
+  "content": {
+   "type": "tableContent",
+   "columnWidths": [
+    null,
+    null
+   ],
+   "headerRows": 1,
+   "rows": [
+    {
+     "cells": [
+      {
+       "type": "tableCell",
+       "content": [
+        {
+         "type": "text",
+         "text": "Metric",
+         "styles": {}
+        }
+       ],
+       "props": {
+        "colspan": 1,
+        "rowspan": 1,
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+       }
+      },
+      {
+       "type": "tableCell",
+       "content": [
+        {
+         "type": "text",
+         "text": "Change",
+         "styles": {}
+        }
+       ],
+       "props": {
+        "colspan": 1,
+        "rowspan": 1,
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+       }
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "type": "tableCell",
+       "content": [
+        {
+         "type": "text",
+         "text": "User retention",
+         "styles": {}
+        }
+       ],
+       "props": {
+        "colspan": 1,
+        "rowspan": 1,
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+       }
+      },
+      {
+       "type": "tableCell",
+       "content": [
+        {
+         "type": "text",
+         "text": "+20%",
+         "styles": {
+          "bold": true
+         }
+        }
+       ],
+       "props": {
+        "colspan": 1,
+        "rowspan": 1,
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+       }
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "type": "tableCell",
+       "content": [
+        {
+         "type": "text",
+         "text": "Task completion",
+         "styles": {}
+        }
+       ],
+       "props": {
+        "colspan": 1,
+        "rowspan": 1,
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+       }
+      },
+      {
+       "type": "tableCell",
+       "content": [
+        {
+         "type": "text",
+         "text": "+15%",
+         "styles": {
+          "bold": true
+         }
+        }
+       ],
+       "props": {
+        "colspan": 1,
+        "rowspan": 1,
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "children": []
+ },
+ {
+  "id": "11dc311a-2724-4c10-899f-c4c5516b496a",
+  "type": "quote",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Fewer steps and clearer next actions kept more users in the product.",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "b5e6ee63-aacb-4dc5-bfcb-5671d1981970",
   "type": "image",
   "props": {
+   "textAlignment": "left",
+   "backgroundColor": "default",
+   "name": "",
    "url": "assets/tIez3QnujLpGN8IfHwDclBwgqg.avif",
    "caption": "",
-   "name": ""
-  }
+   "showPreview": true
+  },
+  "children": []
+ },
+ {
+  "id": "5fd7c19a-1f34-46a5-b47c-d11489e3e265",
+  "type": "heading",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left",
+   "level": 2,
+   "isToggleable": false
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "What I learned",
+    "styles": {}
+   }
+  ],
+  "children": []
+ },
+ {
+  "id": "a9834c26-b11c-48e5-8150-f26922a5bf64",
+  "type": "paragraph",
+  "props": {
+   "backgroundColor": "default",
+   "textColor": "default",
+   "textAlignment": "left"
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "Most of the gain came from removing steps, not adding features. Testing early in Figma kept the engineering time on the right problems.",
+    "styles": {}
+   }
+  ],
+  "children": []
  }
 ]
