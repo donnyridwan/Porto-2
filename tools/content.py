@@ -14,7 +14,7 @@ LINKEDIN = 'https://www.linkedin.com/in/donnyrs/'
 NAME = 'Donny Ridwan'
 LOGO = 'Donny Rs'   # nav logo text
 # SEO: brand = Design Engineer (bridge between UI/UX design and front-end code). One title/description per page.
-TITLE = 'Donny Ridwan — Design Engineer | UI/UX Design to Front-End'
+TITLE = 'Donny Ridwan | Design Engineer, UI/UX Design to Front-End'
 DESCRIPTION = ('Donny Ridwan is a Design Engineer bridging UI/UX design and front-end code. He designs, prototypes '
                'and ships SaaS, fintech and e-commerce products that convert.')
 PAGE_META = {
@@ -25,7 +25,7 @@ PAGE_META = {
     'services.html': ('Design Engineer Services: UI/UX, Design Systems & Web',
                       'Design engineering services: UI/UX and product design, Figma design systems, conversion-focused '
                       'websites built on WordPress and Shopify, CRO and accessibility.'),
-    'about.html': ('About Donny Ridwan — Design Engineer from Indonesia',
+    'about.html': ('About Donny Ridwan, Design Engineer from Indonesia',
                    'Donny Ridwan is a Design Engineer with 4+ years of experience and a Computer Engineering degree, '
                    'working remotely with teams in Asia, Australia and the Gulf.'),
     'contact.html': ('Hire a Design Engineer for Your Product | Donny Ridwan',
@@ -46,23 +46,23 @@ CHAR_STYLE = ('display:inline-block;opacity:0.001;transform:translateX(0px) tran
 
 # old slug -> (new slug, title, card category, client, year, industry, result, description)
 PROJECTS = {
-    'arcveil-brand-identity': ('saas-platform-redesign', 'SaaS Platform — End-to-End UX Redesign', 'SaaS / Product Design',
+    'arcveil-brand-identity': ('saas-platform-redesign', 'SaaS Platform: End-to-End UX Redesign', 'SaaS / Product Design',
         'Gandaria Studio', '2024 – Present', 'SaaS', '+20% user retention',
         'An end-to-end UX redesign of a SaaS platform. I found where users got stuck, reworked the core flows, and '
-        'prototyped and tested the fixes in Figma before handoff — lifting user retention by 20% and task completion by 15%.'),
-    'lumio-product-design': ('fintech-mobile-app', 'Fintech Mobile App — Design & Prototyping', 'Fintech / Mobile App',
+        'prototyped and tested the fixes in Figma before handoff, which lifted user retention by 20% and task completion by 15%.'),
+    'lumio-product-design': ('fintech-mobile-app', 'Fintech Mobile App: Design & Prototyping', 'Fintech / Mobile App',
         'Gandaria Studio', '2024 – Present', 'Fintech', '+30% app downloads',
         'Designed and prototyped a fintech mobile app, then iterated on it with user feedback. Each round of changes '
         'removed friction from the experience, and the feedback-driven iterations drove a 30% increase in downloads.'),
-    'vela-brand-identity': ('event-tracking-app', 'Event Tracking App — F1 Event & Hajj 2025', 'Events / Mobile App',
+    'vela-brand-identity': ('event-tracking-app', 'Event Tracking App: F1 Event & Hajj 2025', 'Events / Mobile App',
         'Tappifyd, Jeddah', '2024 – 2026', 'Events & Operations', 'Used at Hajj 2025',
         'Led product design of a participant-tracking app for an F1-related event, which was later used during Hajj 2025. '
         'I turned complex operational requirements into user flows, wireframes, prototypes and production-ready UI.'),
-    'kova-creative-direction': ('ecommerce-conversion', 'E-Commerce — Conversion Rate Optimization', 'E-Commerce / CRO',
+    'kova-creative-direction': ('ecommerce-conversion', 'E-Commerce: Conversion Rate Optimization', 'E-Commerce / CRO',
         'Gandaria Studio', '2024 – Present', 'E-Commerce', '+25% conversion rate',
         'Worked with engineering and marketing on CRO-focused UX changes for an e-commerce platform: clearer hierarchy, '
         'stronger calls to action and simpler navigation. The result was a 25% increase in conversion rate.'),
-    'haux-web-redesign': ('b2b-platform', 'Multi-Sector B2B Platform — MVP Redesign', 'B2B / SaaS',
+    'haux-web-redesign': ('b2b-platform', 'Multi-Sector B2B Platform: MVP Redesign', 'B2B / SaaS',
         'Tappifyd, Jeddah', '2024 – 2026', 'Healthcare, Hospitality & More', 'MVP to multi-sector platform',
         'Redesigned an MVP into a multi-sector B2B platform for hospitals, hotels and other industries, with reusable UI '
         'patterns, components and responsive standards that hold up across very different workflows.'),
@@ -79,13 +79,13 @@ TEXT = [
     ('We craft brands and digital experiences that demand attention.', 'Design Engineer who designs and ships products that convert.', False),
     ("Great design isn't decoration", 'I bridge UI/UX design and front-end code. For 4+ years I have taken SaaS, fintech and e-commerce '
      'products from research and Figma prototypes to live, production-ready interfaces.', True),
-    ('From brand transformations to performance-driven', 'Design engineering case studies across SaaS, fintech, e-commerce and events — '
+    ('From brand transformations to performance-driven', 'Design engineering case studies across SaaS, fintech, e-commerce and events: '
      'researched, prototyped, built and shipped with measurable results.', True),
     ('Clients', 'Experience', False),
     ('Trusted by Leading Brands', "Teams I've Worked With", False),
     ('How We Work', 'How I Work', False),
     ('Our process is built for clarity', 'Design engineering closes the gap between design and code. I find where users get stuck, '
-     'prototype the fix, then turn it into reusable components and ship it — so what is designed is what goes live.', True),
+     'prototype the fix, then turn it into reusable components and ship it, so what gets designed is what goes live.', True),
     ('Goals, Scope and Direction', 'Find Where Users Drop Off', False),
     ('Project Kickoff', 'UX & CRO Audit', False),
     ('Design and Prototyping Process', 'Design & Prototype in Figma', False),
@@ -93,7 +93,7 @@ TEXT = [
     ('Polish and Quality Control', 'Build, Systemize & Ship', False),
     ('Testing', 'Launch', False),
     ('What We Offer', 'What I Offer', False),
-    ('From identity to interface', 'Design engineering for SaaS, fintech and e-commerce teams — from UX research and UI design '
+    ('From identity to interface', 'Design engineering for SaaS, fintech and e-commerce teams, from UX research and UI design '
      'to design systems and production-ready websites.', True),
     ('Web Design & Development', 'Website Design & Development', False),
     ('Custom websites built to perform', 'Responsive marketing sites and landing pages designed in Figma and built live on WordPress '
@@ -103,7 +103,7 @@ TEXT = [
     ('Brand Identity', 'UI/UX & Product Design', False),
     ('Logos, typography, colour systems', 'User flows, wireframes, prototypes and high-fidelity UI for SaaS, B2B platforms and apps.', True),
     ('Strategy & Concepts', 'Design Systems & Components', False),
-    ('We define your positioning', 'Reusable components, variants and tokens that keep UI consistent and make design-to-code handoff seamless.', True),
+    ('We define your positioning', 'Reusable components, variants and tokens that keep the UI consistent and make design-to-code handoff faster.', True),
     ('Digital Product Design', 'SEO & Web Accessibility', False),
     ('UI/UX design for SaaS, apps, and dashboards', 'SEO-aware, mobile-first layouts built to WCAG standards and checked with '
      'responsive QA.', True),
@@ -125,7 +125,7 @@ TEXT = [
     ('Our new website has completely changed', 'A Dribbble shot that reached 20,000 impressions and 150 likes, bringing inbound '
      'inquiries from international clients.', True),
     ('Have a project in mind', "Looking for a Design Engineer to turn a design into a live product, or to fix a product that "
-     "isn't converting? Drop me a line — I'd love to hear what you're working on.", True),
+     "isn't converting? Drop me a line and tell me what you're building.", True),
     ('hello@godere.com', EMAIL, False),
     ('X (Twitter)', 'LinkedIn', False),
     ('Godera® - All rights reserved.', '© 2026 Donny Ridwan Setiawan. All rights reserved.', False),
@@ -197,7 +197,7 @@ def apply(path, extra_pairs=(), depth=0):
         if meta_title:
             soup.title.string = meta_title
         elif ' - Godere®' in t:
-            soup.title.string = t.replace(' - Godere®', f' — {NAME}')
+            soup.title.string = t.replace(' - Godere®', f' | {NAME}')
     for m in soup.head.find_all('meta'):
         key = m.get('name') or m.get('property')
         if key in ('description', 'og:description', 'twitter:description'): m['content'] = meta_desc
@@ -273,7 +273,7 @@ for old, (new, title, cat, client, year, industry, result, desc) in PROJECTS.ite
     for p in long_p[:1]:
         if not p.get_text().startswith(('Senior UI/UX',)):
             p.string = desc
-    soup.title.string = f'{title} — {NAME}'
+    soup.title.string = f'{title} | {NAME}'
     open(dst, 'w', encoding='utf-8').write(str(soup))
     apply(dst, depth=1)
 print('content applied')
@@ -285,7 +285,7 @@ EXPERIENCE = [
         "Raised an e-commerce platform's conversion rate by 25% through CRO-focused UX changes.",
         'Built a scalable Figma design system and shipped 5 WordPress/Shopify websites from Figma to launch.']),
     ('Upwork', 'Freelance UI/UX & Website Designer', 'Remote', 'May 2024 – Present', [
-        'Top Rated with a 100% Job Success Score — 60+ contracts and 1,200+ hours completed.',
+        'Top Rated with a 100% Job Success Score across 60+ contracts and 1,200+ hours.',
         'Designed conversion-focused landing pages and marketing websites for e-commerce and DTC brands.',
         'Ran UX and CRO audits, turning findings on hierarchy, messaging and CTAs into design fixes.']),
     ('Tappifyd', 'UI/UX Designer (Part-time)', 'Jeddah, Saudi Arabia', 'Dec 2024 – Jun 2026', [

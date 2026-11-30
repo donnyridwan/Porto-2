@@ -2,19 +2,19 @@
   "projects": [
     {
       "slug": "saas-platform-redesign",
-      "title": "SaaS Platform — End-to-End UX Redesign",
+      "title": "SaaS Platform: End-to-End UX Redesign",
       "category": "SaaS / Product Design",
       "client": "Gandaria Studio",
       "year": "2024 – Present",
       "industry": "SaaS",
       "result": "+20% user retention",
-      "summary": "An end-to-end UX redesign of a SaaS platform. I found where users got stuck, reworked the core flows, and prototyped and tested the fixes in Figma before handoff — lifting user retention by 20% and task completion by 15%.",
+      "summary": "An end-to-end UX redesign of a SaaS platform. I found where users got stuck, reworked the core flows, and prototyped and tested the fixes in Figma before handoff, which lifted user retention by 20% and task completion by 15%.",
       "cover": "assets/EU0e4k2UvOWdh9yuLre8tYKwlqY.avif",
       "featured": true
     },
     {
       "slug": "fintech-mobile-app",
-      "title": "Fintech Mobile App — Design & Prototyping",
+      "title": "Fintech Mobile App: Design & Prototyping",
       "category": "Fintech / Mobile App",
       "client": "Gandaria Studio",
       "year": "2024 – Present",
@@ -26,7 +26,7 @@
     },
     {
       "slug": "event-tracking-app",
-      "title": "Event Tracking App — F1 Event & Hajj 2025",
+      "title": "Event Tracking App: F1 Event & Hajj 2025",
       "category": "Events / Mobile App",
       "client": "Tappifyd, Jeddah",
       "year": "2024 – 2026",
@@ -38,7 +38,7 @@
     },
     {
       "slug": "ecommerce-conversion",
-      "title": "E-Commerce — Conversion Rate Optimization",
+      "title": "E-Commerce: Conversion Rate Optimization",
       "category": "E-Commerce / CRO",
       "client": "Gandaria Studio",
       "year": "2024 – Present",
@@ -50,7 +50,7 @@
     },
     {
       "slug": "b2b-platform",
-      "title": "Multi-Sector B2B Platform — MVP Redesign",
+      "title": "Multi-Sector B2B Platform: MVP Redesign",
       "category": "Healthcare, Hospitality & More",
       "client": "Tappifyd, Jeddah",
       "year": "2024 – 2026",

@@ -130,7 +130,7 @@ def meta_description(text, limit=155):
 
 def render_page(template_html, p, nxt):
     s = BeautifulSoup(template_html, 'html.parser')
-    title = f'{p["title"]} — {NAME}'
+    title = f'{p["title"]} | {NAME}'
     url = f'{SITE_URL}projects/{p["slug"]}.html'
     s.title.string = title
     for m in s.head.find_all('meta'):
@@ -146,14 +146,14 @@ def render_page(template_html, p, nxt):
     for row, key in (('Client', 'client'), ('Year', 'year'), ('Industry', 'industry'), ('Timeline', 'result')):
         el = s.find('div', attrs={'data-framer-name': row})
         if el:
-            set_text(el.find_all('p')[-1], p.get(key) or '—')
+            set_text(el.find_all('p')[-1], p.get(key) or 'N/A')
     set_text(s.find('div', class_='framer-10v64ni').find('p'), p.get('summary', ''))
     visuals = s.find(attrs={'data-framer-name': 'Visuals'})
     visuals.clear()
     body = BeautifulSoup(f'<div class="rc-cms">{body_for(p["slug"], "../")}</div>', 'html.parser')
     for i, img in enumerate(body.find_all('img'), 1):  # descriptive alt text for gallery images without one
         if not img.get('alt', '').strip() or img.get('alt') == img.get('data-name'):
-            img['alt'] = f'{p["title"]} — image {i}'
+            img['alt'] = f'{p["title"]}, image {i}'
     visuals.append(body)
     for a in s.find_all('a', class_='framer-o8hLd'):
         holder = a.find_parent(class_='ssr-variant') or a
