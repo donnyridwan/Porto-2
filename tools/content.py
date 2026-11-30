@@ -3,7 +3,7 @@
 Only facts stated in the CV are used. Template photos stay as placeholders until real project images exist.
 Text is matched on whole text nodes (exact, or by prefix for long paragraphs), so re-running is a no-op.
 """
-import os, glob
+import json, os, glob
 from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,9 +13,34 @@ EMAIL = 'halo@donnyridwan.my.id'
 LINKEDIN = 'https://www.linkedin.com/in/donnyrs/'
 NAME = 'Donny Ridwan'
 LOGO = 'Donny Rs'   # nav logo text
-TITLE = 'Donny Ridwan Setiawan — Senior UI/UX & Product Designer'
-DESCRIPTION = ('Senior UI/UX and Product Designer with 4+ years of experience helping SaaS, fintech and '
-               'e-commerce products convert. Research, prototyping, design systems and launch on WordPress or Shopify.')
+# SEO: brand = Design Engineer (bridge between UI/UX design and front-end code). One title/description per page.
+TITLE = 'Donny Ridwan — Design Engineer | UI/UX Design to Front-End'
+DESCRIPTION = ('Donny Ridwan is a Design Engineer bridging UI/UX design and front-end code. He designs, prototypes '
+               'and ships SaaS, fintech and e-commerce products that convert.')
+PAGE_META = {
+    'index.html': (TITLE, DESCRIPTION),
+    'projects.html': ('Design Engineering Case Studies & Projects | Donny Ridwan',
+                      'Design engineering case studies by Donny Ridwan: SaaS UX redesign (+20% retention), fintech app '
+                      '(+30% downloads), e-commerce CRO (+25% conversion) and more.'),
+    'services.html': ('Design Engineer Services: UI/UX, Design Systems & Web',
+                      'Design engineering services: UI/UX and product design, Figma design systems, conversion-focused '
+                      'websites built on WordPress and Shopify, CRO and accessibility.'),
+    'about.html': ('About Donny Ridwan — Design Engineer from Indonesia',
+                   'Donny Ridwan is a Design Engineer with 4+ years of experience and a Computer Engineering degree, '
+                   'working remotely with teams in Asia, Australia and the Gulf.'),
+    'contact.html': ('Hire a Design Engineer for Your Product | Donny Ridwan',
+                     'Need a Design Engineer to design and ship your product, website or design system? Get in touch '
+                     'with Donny Ridwan for remote UI/UX and front-end projects.'),
+}
+PERSON_SCHEMA = {
+    '@context': 'https://schema.org', '@type': 'Person', 'name': 'Donny Ridwan Setiawan', 'alternateName': 'Donny Rs',
+    'jobTitle': 'Design Engineer', 'description': DESCRIPTION, 'url': 'https://donnyridwan.github.io/Porto-2/',
+    'email': 'mailto:halo@donnyridwan.my.id', 'sameAs': ['https://www.linkedin.com/in/donnyrs/'],
+    'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Diponegoro University'},
+    'knowsAbout': ['Design engineering', 'UI/UX design', 'Product design', 'Design systems', 'Figma', 'Prototyping',
+                   'Front-end development', 'Conversion rate optimization', 'WordPress', 'Shopify', 'Web accessibility'],
+    'address': {'@type': 'PostalAddress', 'addressCountry': 'ID'},
+}
 CHAR_STYLE = ('display:inline-block;opacity:0.001;transform:translateX(0px) translateY(10px) '
               'scale(1) rotate(0deg) skewX(0deg) skewY(0deg)')
 
@@ -51,42 +76,42 @@ OLD_CATS = {'arcveil-brand-identity': 'SaaS / Technology', 'lumio-product-design
 # Text shared by all pages: (old text, new text, match by prefix?)
 TEXT = [
     ('Godere®', NAME, False),
-    ('We craft brands and digital experiences that demand attention.', 'I design SaaS, fintech & e-commerce products that convert.', False),
-    ("Great design isn't decoration", 'Senior UI/UX & Product Designer with 4+ years of experience. I find where users get stuck or '
-     'drop off, then research, prototype and test the fix — and ship it with a design system developers can actually use.', True),
-    ('From brand transformations to performance-driven', 'Recent work across SaaS, fintech, e-commerce and events — each one '
-     'researched, prototyped, tested and shipped with measurable results.', True),
+    ('We craft brands and digital experiences that demand attention.', 'Design Engineer who designs and ships products that convert.', False),
+    ("Great design isn't decoration", 'I bridge UI/UX design and front-end code. For 4+ years I have taken SaaS, fintech and e-commerce '
+     'products from research and Figma prototypes to live, production-ready interfaces.', True),
+    ('From brand transformations to performance-driven', 'Design engineering case studies across SaaS, fintech, e-commerce and events — '
+     'researched, prototyped, built and shipped with measurable results.', True),
     ('Clients', 'Experience', False),
     ('Trusted by Leading Brands', "Teams I've Worked With", False),
     ('How We Work', 'How I Work', False),
-    ('Our process is built for clarity', 'I start where users get stuck or drop off, then research, wireframe, prototype and test '
-     'the fix in Figma — and hand over a design system developers can actually use.', True),
+    ('Our process is built for clarity', 'Design engineering closes the gap between design and code. I find where users get stuck, '
+     'prototype the fix, then turn it into reusable components and ship it — so what is designed is what goes live.', True),
     ('Goals, Scope and Direction', 'Find Where Users Drop Off', False),
     ('Project Kickoff', 'UX & CRO Audit', False),
-    ('Design and Prototyping Process', 'Research, Wireframe & Prototype', False),
+    ('Design and Prototyping Process', 'Design & Prototype in Figma', False),
     ('Design Process', 'Design in Figma', False),
-    ('Polish and Quality Control', 'Test, Systemize & Ship', False),
+    ('Polish and Quality Control', 'Build, Systemize & Ship', False),
     ('Testing', 'Launch', False),
     ('What We Offer', 'What I Offer', False),
-    ('From identity to interface', 'From conversion-focused websites to SaaS dashboards and B2B platforms — every project ships '
-     'with organized Figma handoff and a design system developers can use.', True),
+    ('From identity to interface', 'Design engineering for SaaS, fintech and e-commerce teams — from UX research and UI design '
+     'to design systems and production-ready websites.', True),
     ('Web Design & Development', 'Website Design & Development', False),
-    ('Custom websites built to perform', 'Responsive marketing sites and landing pages, taken live on WordPress or Shopify with '
-     'AI-assisted development.', True),
+    ('Custom websites built to perform', 'Responsive marketing sites and landing pages designed in Figma and built live on WordPress '
+     'or Shopify with AI-assisted development.', True),
     ('Creative Direction', 'Conversion Rate Optimization', False),
     ('Art directing campaigns', 'UX and CRO audits turned into clearer hierarchy, stronger CTAs and simpler navigation.', True),
     ('Brand Identity', 'UI/UX & Product Design', False),
     ('Logos, typography, colour systems', 'User flows, wireframes, prototypes and high-fidelity UI for SaaS, B2B platforms and apps.', True),
-    ('Strategy & Concepts', 'Figma Design Systems', False),
-    ('We define your positioning', 'Components, variants and auto layout that keep products consistent and speed up handoff.', True),
+    ('Strategy & Concepts', 'Design Systems & Components', False),
+    ('We define your positioning', 'Reusable components, variants and tokens that keep UI consistent and make design-to-code handoff seamless.', True),
     ('Digital Product Design', 'SEO & Web Accessibility', False),
     ('UI/UX design for SaaS, apps, and dashboards', 'SEO-aware, mobile-first layouts built to WCAG standards and checked with '
      'responsive QA.', True),
     ('About Us', 'About Me', False),
-    ('Built on Craft. Driven by Impact.', 'Designing for Results, Not Decoration.', False),
-    ('We are a boutique creative studio', "I'm Donny Ridwan Setiawan, a Senior UI/UX and Product Designer from Indonesia with a "
-     'Computer Engineering degree from Diponegoro University. I work remotely with teams in Indonesia, the Philippines, '
-     'Australia, Saudi Arabia and the UAE.', True),
+    ('Built on Craft. Driven by Impact.', 'Design Engineer: Where Design Meets Code.', False),
+    ('We are a boutique creative studio', "I'm Donny Ridwan Setiawan, a Design Engineer from Indonesia with a Computer Engineering degree "
+     'from Diponegoro University. I design interfaces, build the design systems behind them and ship them to production, '
+     'working remotely with teams in Indonesia, the Philippines, Australia, Saudi Arabia and the UAE.', True),
     ('Testimonials', 'Highlights', False),
     ('Words From Our Clients', 'Results & Recognition', False),
     ('We measure success by the impact', 'A few numbers I am proud of, from freelance work on Upwork to design shots that '
@@ -99,17 +124,17 @@ TEXT = [
     ('Founder & CEO, Lumio', 'Aksantara Digital', False),
     ('Our new website has completely changed', 'A Dribbble shot that reached 20,000 impressions and 150 likes, bringing inbound '
      'inquiries from international clients.', True),
-    ('Have a project in mind', "Have a product that isn't converting, or a design that needs to go live? Drop me a line — "
-     "I'd love to hear what you're working on and see how I can help.", True),
+    ('Have a project in mind', "Looking for a Design Engineer to turn a design into a live product, or to fix a product that "
+     "isn't converting? Drop me a line — I'd love to hear what you're working on.", True),
     ('hello@godere.com', EMAIL, False),
     ('X (Twitter)', 'LinkedIn', False),
     ('Godera® - All rights reserved.', '© 2026 Donny Ridwan Setiawan. All rights reserved.', False),
     ('Live Preview', "Let's Talk", False),
     # generated section pages (tools/customize.py)
-    ('Selected work that demands attention.', 'Selected work with measurable results.', False),
-    ('Services built for brands that want to grow.', 'Design that converts, systems that scale.', False),
-    ('A boutique studio for brand and digital design.', 'Senior UI/UX & Product Designer.', False),
-    ("Let's build something people remember.", "Let's fix where your users drop off.", False),
+    ('Selected work that demands attention.', 'Design engineering work with measurable results.', False),
+    ('Services built for brands that want to grow.', 'From Figma to production, without the gap.', False),
+    ('A boutique studio for brand and digital design.', 'Design Engineer, from UI/UX to front-end.', False),
+    ("Let's build something people remember.", "Let's design and ship your next product.", False),
 ]
 for old, (_, title, cat, *_r) in PROJECTS.items():
     TEXT.append((OLD_TITLES[old], title, False))
@@ -166,19 +191,27 @@ def apply(path, extra_pairs=(), depth=0):
     page_url = SITE_URL + ('' if page == 'index.html' else ('projects/' if depth else '') + page)
     for l in soup.find_all('link', rel='canonical'):
         l['href'] = page_url
+    meta_title, meta_desc = PAGE_META.get(page, (None, DESCRIPTION)) if depth == 0 else (None, DESCRIPTION)
     if soup.title:
         t = soup.title.string or ''
-        if depth == 0 and page == 'index.html':
-            soup.title.string = TITLE
-        elif depth == 0 and page in SUBPAGE_TITLES:
-            soup.title.string = f'{SUBPAGE_TITLES[page]} — {NAME}'
+        if meta_title:
+            soup.title.string = meta_title
         elif ' - Godere®' in t:
             soup.title.string = t.replace(' - Godere®', f' — {NAME}')
     for m in soup.head.find_all('meta'):
         key = m.get('name') or m.get('property')
-        if key in ('description', 'og:description', 'twitter:description'): m['content'] = DESCRIPTION
+        if key in ('description', 'og:description', 'twitter:description'): m['content'] = meta_desc
         if key in ('og:title', 'twitter:title'): m['content'] = soup.title.string
         if key == 'og:url': m['content'] = page_url
+    # JSON-LD: who this site is about (home page)
+    if depth == 0 and page == 'index.html' and not soup.find('script', id='rc-person-schema'):
+        tag = soup.new_tag('script', type='application/ld+json', id='rc-person-schema')
+        tag.string = json.dumps(PERSON_SCHEMA, ensure_ascii=False)
+        soup.head.append(tag)
+    # one H1 per page: the big footer name is decorative, keep its look but make it a paragraph
+    for footer in soup.find_all('footer'):
+        for h in footer.find_all('h1'):
+            h.name = 'p'
     # links
     for a in soup.find_all('a', href=True):
         if a.decomposed or a.attrs is None:
@@ -294,7 +327,7 @@ def add_experience(path):
     sec.find('p', string='About Me').string = 'Career'
     sec.find('h2').string = 'Work Experience'
     sec.find('p', class_='framer-styles-preset-1qrdxb7').string = (
-        '4+ years designing SaaS, fintech, e-commerce and B2B products across studio, freelance and international remote roles.')
+        '4+ years designing and shipping SaaS, fintech, e-commerce and B2B products across studio, freelance and international remote roles.')
     wrap = sec.find('div', class_='framer-1qmbych')
     wrap.clear(); wrap['class'] = wrap.get('class', []) + ['rc-exp-list']; wrap['data-framer-name'] = 'Experience List'
     cards = ''.join(exp_card(*e) for e in EXPERIENCE)

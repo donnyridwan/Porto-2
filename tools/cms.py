@@ -120,6 +120,14 @@ def set_text(el, text):
     el.clear(); el.append(text)
 
 
+def meta_description(text, limit=155):
+    text = ' '.join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(' ', 1)[0].rstrip(',;:—-')
+    return cut + '…'
+
+
 def render_page(template_html, p, nxt):
     s = BeautifulSoup(template_html, 'html.parser')
     title = f'{p["title"]} — {NAME}'
@@ -128,7 +136,7 @@ def render_page(template_html, p, nxt):
     for m in s.head.find_all('meta'):
         key = m.get('name') or m.get('property')
         if key in ('og:title', 'twitter:title'): m['content'] = title
-        if key in ('description', 'og:description', 'twitter:description') and p.get('summary'): m['content'] = p['summary']
+        if key in ('description', 'og:description', 'twitter:description') and p.get('summary'): m['content'] = meta_description(p['summary'])
         if key == 'og:url': m['content'] = url
         if key in ('og:image', 'twitter:image') and p.get('cover'): m['content'] = SITE_URL + p['cover']
     for l in s.find_all('link', rel='canonical'):
@@ -142,7 +150,11 @@ def render_page(template_html, p, nxt):
     set_text(s.find('div', class_='framer-10v64ni').find('p'), p.get('summary', ''))
     visuals = s.find(attrs={'data-framer-name': 'Visuals'})
     visuals.clear()
-    visuals.append(BeautifulSoup(f'<div class="rc-cms">{body_for(p["slug"], "../")}</div>', 'html.parser'))
+    body = BeautifulSoup(f'<div class="rc-cms">{body_for(p["slug"], "../")}</div>', 'html.parser')
+    for i, img in enumerate(body.find_all('img'), 1):  # descriptive alt text for gallery images without one
+        if not img.get('alt', '').strip() or img.get('alt') == img.get('data-name'):
+            img['alt'] = f'{p["title"]} — image {i}'
+    visuals.append(body)
     for a in s.find_all('a', class_='framer-o8hLd'):
         holder = a.find_parent(class_='ssr-variant') or a
         if nxt is None:
