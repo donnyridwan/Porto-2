@@ -1,0 +1,4 @@
+{
+  "_help": "Hero intro under the headline (left panel, every page). Links: [text](url). An empty url, [text](), shows the text without a link. Blank line between paragraphs = new paragraph.",
+  "text": "I design and build products at [Gandaria Studio](), and I'm a Top Rated freelancer on [Upwork]() with 60+ contracts delivered. I've also designed for [Tappifyd](), [Aksantara Digital]() and [Tupai Tech](), across SaaS, fintech and e-commerce.\n\nSee the work in my [case studies](projects.html), read [more about me](about.html), or find me on [LinkedIn](https://www.linkedin.com/in/donnyrs/) and by [email](mailto:halo@donnyridwan.my.id)."
+}

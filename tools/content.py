@@ -379,3 +379,40 @@ def hide_contact_label(path):
 
 
 hide_contact_label(os.path.join(SITE, 'contact.html'))
+
+
+INTRO_LINK = re.compile(r'\[([^\]]+)\]\(([^)\s]*)\)')
+
+
+def intro_html(text):
+    def link(m):
+        label, url = esc(m.group(1)), m.group(2)
+        if not url:
+            return f'<span class="rc-intro-name">{label}</span>'
+        ext = ' target="_blank" rel="noopener"' if url.startswith('http') else ''
+        return f'<a href="{esc(url).replace(chr(34), "&quot;")}"{ext}>{label}</a>'
+    paras = []
+    for para in [p.strip() for p in text.split('\n\n') if p.strip()]:
+        out, last = [], 0
+        for m in INTRO_LINK.finditer(para):
+            out.append(esc(para[last:m.start()])); out.append(link(m)); last = m.end()
+        out.append(esc(para[last:]))
+        paras.append(f'<p class="framer-text framer-styles-preset-1qrdxb7" dir="auto">{"".join(out)}</p>')
+    return f'<div class="rc-intro" data-framer-name="Intro">{"".join(paras)}</div>'
+
+
+def add_intro(path):
+    """Experience intro (content/intro.json) between the hero headline and the bottom paragraph."""
+    text = json.load(open(os.path.join(ROOT, 'content', 'intro.json'), encoding='utf-8'))['text']
+    soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
+    for hero in soup.select('section.rc-hero'):
+        for old in hero.select('.rc-intro'):
+            old.decompose()
+        title = hero.find(attrs={'data-framer-name': 'Title Wrapper'}, recursive=False)
+        if title:
+            title.insert_after(BeautifulSoup(intro_html(text), 'html.parser'))
+    open(path, 'w', encoding='utf-8').write(str(soup))
+
+
+for _page in ('index.html', 'projects.html', 'services.html', 'about.html', 'contact.html'):
+    add_intro(os.path.join(SITE, _page))
