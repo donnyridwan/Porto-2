@@ -121,3 +121,6 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 .rc-cms [data-background-color="pink"] { background: #f4dfeb; } .rc-cms .callout[data-background-color="default"] { background: #fff; }
 .rc-cms p[data-background-color]:not([data-background-color="default"]) { padding: 4px 8px; border-radius: 6px; }
 @media (max-width: 939.98px) { .rc-cms { font-size: 15px; } .rc-cms img, .rc-cms video { border-radius: 14px; } }
+/* Contact page: section label removed visually; on row layouts it keeps its width so the heading stays aligned */
+.rc-hidden-label { visibility: hidden; }
+@media (max-width: 939.98px) { .rc-hidden-label { display: none !important; } }

@@ -364,3 +364,18 @@ def add_experience(path):
 
 add_experience(os.path.join(SITE, 'about.html'))
 print('experience added')
+
+
+def hide_contact_label(path):
+    """Contact page: drop the "• Contact" section label (redundant on its own page).
+    The label keeps its slot on wide screens so the heading stays aligned with the other pages."""
+    soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
+    for content in soup.select('section#contact [data-framer-name="Content"]'):
+        for v in content.find_all('div', class_='ssr-variant', recursive=False):
+            if v.find(class_='framer-DJpEw'):
+                v['class'] = v.get('class', []) + ['rc-hidden-label']
+                v['aria-hidden'] = 'true'
+    open(path, 'w', encoding='utf-8').write(str(soup))
+
+
+hide_contact_label(os.path.join(SITE, 'contact.html'))
