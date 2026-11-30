@@ -41,14 +41,16 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
   .rc-exp-head, .rc-exp-sub { flex-direction: column; gap: 4px; }
   .rc-exp-dates, .rc-exp-place { white-space: normal; }
 }
-/* Project cards: whole card (image + caption) is 4:3 on tablet/desktop; phones keep the 4:3 image
-   because the two-line caption would squeeze the image to a thin strip */
-@media (min-width: 940px) {
-  #projects .framer-YSbPJ { aspect-ratio: 4 / 3; height: auto !important; display: flex !important; flex-direction: column !important; }
-  #projects .framer-YSbPJ > :first-child { flex: 1 1 0 !important; min-height: 0; height: auto !important; }
-  #projects .framer-YSbPJ > :first-child [data-framer-name="Hoverable"] { height: 100% !important; }
-  #projects .framer-YSbPJ [data-framer-name="Image Wrapper"] { aspect-ratio: auto !important; height: 100% !important; }
-  #projects .framer-YSbPJ > :not(:first-child) { flex: none !important; }
+/* Project cards (Home + Projects): 2-column grid on desktop (1200px+), 4:3 image with the title and
+   category stacked underneath so they fit the narrower card. Smaller screens keep one column. */
+@media (min-width: 1200px) {
+  #projects .framer-ahh7u { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  #projects .framer-ahh7u > * { min-width: 0; }
+  #projects .framer-YSbPJ { width: 100% !important; height: auto !important; }
+  #projects .framer-YSbPJ [data-framer-name="Image Wrapper"] { aspect-ratio: 4 / 3 !important; height: auto !important; }
+  #projects .framer-YSbPJ .framer-ae57ry { flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; padding: 16px 18px !important; }
+  #projects .framer-YSbPJ .framer-asi5dq { width: 100% !important; flex: none !important; }
+  #projects .framer-YSbPJ .framer-174fohe { white-space: normal !important; }
 }
 /* Alignment: fixed-width label column so every section heading and its content start on one line (desktop) */
 @media (min-width: 1440px) {
