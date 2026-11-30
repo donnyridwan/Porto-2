@@ -3,7 +3,7 @@
 Only facts stated in the CV are used. Template photos stay as placeholders until real project images exist.
 Text is matched on whole text nodes (exact, or by prefix for long paragraphs), so re-running is a no-op.
 """
-import json, os, glob
+import json, os, glob, re
 from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -169,10 +169,35 @@ def replace_text(soup, pairs):
                 node.replace_with(node.replace(t, new)); break
 
 
+SERVICE_ORDER = ['Website Design & Development', 'UI/UX & Product Design', 'Design Systems & Components',
+                 'Conversion Rate Optimization', 'SEO & Web Accessibility']
+
+
+def reorder_services(soup):
+    """Put the service cards in SERVICE_ORDER and renumber them 01..05.
+    Each card keeps its content and thumbnail; the per-slot container classes stay in place."""
+    for w in soup.find_all('div', class_='framer-zx03sv', attrs={'data-framer-name': 'Wrapper'}):
+        groups = w.find_all('div', class_='ssr-variant', recursive=False)
+        title = lambda g: (g.find('h3') or g).get_text(strip=True)
+        if sorted({title(g) for g in groups}) != sorted(SERVICE_ORDER):
+            continue
+        slots = [g.find(recursive=False).get('class') for g in groups]  # slot classes in original order
+        groups.sort(key=lambda g: SERVICE_ORDER.index(title(g)))  # stable: keeps desktop/mobile pairs
+        for g in groups:
+            g.extract()
+        for i, (g, cls) in enumerate(zip(groups, slots)):
+            g.find(recursive=False)['class'] = cls
+            num = g.find(string=lambda t: t and re.fullmatch(r'\s*0[1-5]\s*', t))
+            if num:
+                num.replace_with(f'{i // 2 + 1:02d}')
+            w.append(g)
+
+
 def apply(path, extra_pairs=(), depth=0):
     soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
     up = '../' * depth
     replace_text(soup, list(extra_pairs) + TEXT)
+    reorder_services(soup)
     # cache-busting: version our CSS/JS by content hash so browsers never keep a stale copy
     import hashlib, re as _re
     for tag, attr in (('link', 'href'), ('script', 'src')):
