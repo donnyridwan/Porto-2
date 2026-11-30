@@ -402,15 +402,15 @@ def intro_html(text):
 
 
 def add_intro(path):
-    """Experience intro (content/intro.json) between the hero headline and the bottom paragraph."""
+    """Experience intro (content/intro.json) at the bottom of the hero, in place of the short bio, above Let's Talk."""
     text = json.load(open(os.path.join(ROOT, 'content', 'intro.json'), encoding='utf-8'))['text']
     soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
     for hero in soup.select('section.rc-hero'):
         for old in hero.select('.rc-intro'):
             old.decompose()
-        title = hero.find(attrs={'data-framer-name': 'Title Wrapper'}, recursive=False)
-        if title:
-            title.insert_after(BeautifulSoup(intro_html(text), 'html.parser'))
+        bio = hero.select_one('.framer-166dwyr .framer-1mouxvy')
+        if bio:
+            bio.replace_with(BeautifulSoup(intro_html(text), 'html.parser'))
     open(path, 'w', encoding='utf-8').write(str(soup))
 
 

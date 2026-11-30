@@ -127,8 +127,6 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 /* Hero intro (content/intro.json): grey body copy with dark, softly underlined links */
 .rc-intro { max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
 .rc-intro p { --framer-paragraph-spacing: 0px; }
-/* short laptop screens: the sticky left panel clips, so drop the generic bottom sentence and keep the CTA in view */
-@media (min-width: 940px) and (max-height: 760px) { section.rc-hero .framer-1mouxvy { display: none !important; } }
 .rc-intro p { margin: 0; }
 .rc-intro a, .rc-intro .rc-intro-name { color: #111; text-decoration: none; }
 .rc-intro a { border-bottom: 1px solid #d4d4d4; transition: border-color .2s; }
