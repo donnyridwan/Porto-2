@@ -65,6 +65,9 @@ Contact, Project Detail). To re-export a page after the site changes:
 running) produces a self-contained HTML snapshot — media queries resolved for that width, fonts and images inlined —
 that Figma's `html_to_figma` import turns into layers.
 
+CMS admin screens (Figma page *CMS Admin*: login, setup, editor, slash menu; desktop + mobile) are exported with
+ against the mock GitHub API (see the header of that file).
+
 ## Content
 
 `tools/content.py` (run after `tools/customize.py`) replaces the template copy with Donny Ridwan Setiawan's CV:
