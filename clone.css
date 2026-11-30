@@ -86,7 +86,8 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 .rc-cms figure[data-text-alignment="center"] { align-items: center; } .rc-cms figure[data-text-alignment="right"] { align-items: flex-end; }
 .rc-cms img[style*="width"] { max-width: 100%; }
 .rc-cms img.rc-crop { aspect-ratio: 5 / 4; object-fit: cover; }
-.rc-cms > :is(img, figure, video) + :is(img, figure, video) { margin-top: 14px; } /* 6px gap + 14px = 20px between photos, as before */
+.rc-cms > :is(img, figure, video) + :is(img, figure, video) { margin-top: 14px; }
+.rc-cms > :is(p, ul, ol, blockquote, pre, table, .callout, hr) + :is(img, figure, video) { margin-top: 18px; } /* breathing room when a photo follows text */ /* 6px gap + 14px = 20px between photos, as before */
 .rc-cms figcaption { font-size: 13px; color: #8a8a8a; text-align: center; }
 .rc-cms audio { width: 100%; }
 .rc-cms :is(ul, ol) { padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; }
