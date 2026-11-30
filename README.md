@@ -57,6 +57,14 @@ Source: `admin/` (Vite + React + BlockNote), built into `site/admin/` with `cd a
 Local testing without GitHub: `node admin/mock-github.mjs <copy-of-repo> 4010` and open the admin with
 `?api=http://127.0.0.1:4010&raw=http://127.0.0.1:4010/raw` (token `test-token`).
 
+## Figma
+
+The site design lives as editable layers in Figma (Desktop 1440 + Mobile 390: Home, Projects, Services, About,
+Contact, Project Detail). To re-export a page after the site changes:
+`node tools/figma-export.cjs http://127.0.0.1:3100/ about.html 1440 about-1440.html` (with `node tools/serve.mjs site 3100`
+running) produces a self-contained HTML snapshot — media queries resolved for that width, fonts and images inlined —
+that Figma's `html_to_figma` import turns into layers.
+
 ## Content
 
 `tools/content.py` (run after `tools/customize.py`) replaces the template copy with Donny Ridwan Setiawan's CV:
