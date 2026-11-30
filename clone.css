@@ -21,8 +21,6 @@ nav [data-framer-name^="Hamburger"] > div { transition: transform .3s ease, top 
 nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-efdxxd { top: 14px !important; bottom: auto !important; transform: rotate(45deg) !important; }
 nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !important; bottom: auto !important; transform: rotate(-45deg) !important; }
 /* CV content (tools/content.py) */
-.rc-logo-text { display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
-.rc-logo-text span { font: 600 13px/1.2 "Inter", "Inter Placeholder", sans-serif; color: #111; letter-spacing: -0.01em; }
 .rc-monogram { display: flex; align-items: center; justify-content: center; background: #111; }
 .rc-monogram span { font: 600 18px/1 "Inter", "Inter Placeholder", sans-serif; color: #fff; }
 .rc-hidden { display: none !important; }
@@ -41,16 +39,13 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
   .rc-exp-head, .rc-exp-sub { flex-direction: column; gap: 4px; }
   .rc-exp-dates, .rc-exp-place { white-space: normal; }
 }
-/* Project cards (Home + Projects): 2-column grid on desktop (1200px+), 4:3 image with the title and
-   category stacked underneath so they fit the narrower card. Smaller screens keep one column. */
-@media (min-width: 1200px) {
-  #projects .framer-ahh7u { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-  #projects .framer-ahh7u > * { min-width: 0; }
-  #projects .framer-YSbPJ { width: 100% !important; height: auto !important; }
-  #projects .framer-YSbPJ [data-framer-name="Image Wrapper"] { aspect-ratio: 4 / 3 !important; height: auto !important; }
-  #projects .framer-YSbPJ .framer-ae57ry { flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; padding: 16px 18px !important; }
-  #projects .framer-YSbPJ .framer-asi5dq { width: 100% !important; flex: none !important; }
-  #projects .framer-YSbPJ .framer-174fohe { white-space: normal !important; }
+/* Project cards on Home (Figma: one column, the whole card incl. caption is 4:3) */
+@media (min-width: 940px) {
+  .rc-page-index #projects .framer-YSbPJ { aspect-ratio: 4 / 3; height: auto !important; display: flex !important; flex-direction: column !important; }
+  .rc-page-index #projects .framer-YSbPJ > :first-child { flex: 1 1 0 !important; min-height: 0; height: auto !important; }
+  .rc-page-index #projects .framer-YSbPJ > :first-child [data-framer-name="Hoverable"] { height: 100% !important; }
+  .rc-page-index #projects .framer-YSbPJ [data-framer-name="Image Wrapper"] { aspect-ratio: auto !important; height: 100% !important; }
+  .rc-page-index #projects .framer-YSbPJ > :not(:first-child) { flex: none !important; }
 }
 /* Alignment: fixed-width label column so every section heading and its content start on one line (desktop) */
 @media (min-width: 1440px) {
@@ -87,7 +82,7 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 .rc-cms figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .rc-cms figure[data-text-alignment="center"] { align-items: center; } .rc-cms figure[data-text-alignment="right"] { align-items: flex-end; }
 .rc-cms img[style*="width"] { max-width: 100%; }
-.rc-cms img.rc-crop { aspect-ratio: 5 / 4; object-fit: cover; }
+.rc-cms img.rc-crop { aspect-ratio: 4 / 3; object-fit: cover; }  /* Figma: project photos are 4:3 */
 .rc-cms > :is(img, figure, video) + :is(img, figure, video) { margin-top: 14px; }
 .rc-cms > :is(p, ul, ol, blockquote, pre, table, .callout, hr) + :is(img, figure, video) { margin-top: 18px; } /* breathing room when a photo follows text */ /* 6px gap + 14px = 20px between photos, as before */
 .rc-cms figcaption { font-size: 13px; color: #8a8a8a; text-align: center; }
@@ -138,3 +133,58 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 .rc-intro a, .rc-intro .rc-intro-name { color: #000; font-weight: 450; text-decoration: none; }
 .rc-intro a { border-bottom: 1px solid #b5b5b5; transition: border-color .2s; }
 .rc-intro a:hover { border-bottom-color: #000; }
+
+/* ================= Figma parity (file QkCQeCyldIkmgzF2jcWHRd, page "Website") ================= */
+/* Teams I've Worked With: 5 white logo tiles, 80px tall, radius 20, 6px gap */
+.rc-logos { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; grid-auto-rows: 80px !important; gap: 6px !important; }
+.rc-logo { height: 80px !important; display: flex !important; align-items: center; justify-content: center; background: #fff; border-radius: 20px; overflow: hidden; }
+.rc-logo img { display: block; width: auto; max-width: 80%; }
+.rc-logo--gandaria-studio img { height: 22px; filter: grayscale(1) contrast(1.15); }
+.rc-logo--upwork img { height: 17.5px; }
+.rc-logo--tappifyd img { height: 20px; }
+.rc-logo--aksantara-digital img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.rc-logo--tupai-tech img { height: 40px; }
+@media (max-width: 939.98px) {
+  .rc-logos { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .rc-logo--tupai-tech { grid-column: 1 / -1; }
+  .rc-logo--aksantara-digital img { width: 40px; height: 40px; }
+}
+
+/* Highlights: cards hug their text (no fixed 460px component, no space-between) */
+.framer-1ib2k8o { grid-auto-rows: auto !important; grid-template-rows: none !important; align-items: start !important; }
+.framer-1ib2k8o [class$="-container"], .framer-1ib2k8o .framer-EeCDC { height: auto !important; }
+.framer-1ib2k8o .framer-EeCDC { justify-content: flex-start !important; }
+.framer-1ib2k8o .framer-s0zk59 { flex: none !important; height: auto !important; justify-content: flex-start !important; gap: 16px; }
+
+/* Phones: 20px side padding like the Figma mobile frames */
+@media (max-width: 809.98px) {
+  .framer-11rs5vm, .framer-o1aozp { padding-left: 20px !important; padding-right: 20px !important; }
+  footer .framer-riu1uj, footer .framer-b2fpsd { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
+/* Projects page (desktop): no section labels, heading + intro on one row, 2-column grid across the full 800px */
+@media (min-width: 1200px) {
+  .rc-page-projects :is(.framer-xyspwt, .framer-12e519v) > .ssr-variant { display: none !important; }
+  .rc-page-projects .framer-xyspwt { max-width: none !important; }
+  .rc-page-projects .framer-1cirgnl { flex-direction: row !important; align-items: flex-start !important; gap: 40px !important; width: 100% !important; flex: 1 1 0 !important; }
+  .rc-page-projects .framer-1cirgnl > :first-child { flex: 1 1 0 !important; width: auto !important; }
+  .rc-page-projects .framer-1cirgnl > :last-child { flex: none !important; width: 359px !important; }
+  .rc-page-projects .framer-yushdo :is(.framer-ahh7u, .framer-1ju5amf) { padding-left: 0 !important; }
+  .rc-page-projects #projects .framer-ahh7u { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .rc-page-projects #projects .framer-ahh7u > * { min-width: 0; }
+  .rc-page-projects #projects .framer-YSbPJ { width: 100% !important; height: auto !important; }
+  .rc-page-projects #projects .framer-YSbPJ [data-framer-name="Image Wrapper"] { aspect-ratio: 4 / 3 !important; height: auto !important; }
+  .rc-page-projects #projects .framer-YSbPJ .framer-ae57ry { flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; padding: 20px !important; }
+  .rc-page-projects #projects .framer-YSbPJ .framer-asi5dq { width: 100% !important; flex: none !important; }
+  .rc-page-projects #projects .framer-YSbPJ .framer-174fohe { white-space: normal !important; }
+  .rc-page-projects .rc-logo--gandaria-studio img { height: 26px; }
+  .rc-page-projects .rc-logo--upwork img { height: 20px; }
+  .rc-page-projects .rc-logo--tappifyd img { height: 24px; }
+  .rc-page-projects .rc-logo--aksantara-digital img { width: 40px; height: 40px; }
+}
+
+/* Project detail (desktop): content column (660px) centred in the grey panel, like Figma */
+@media (min-width: 940px) {
+  .rc-page-detail .framer-yushdo .framer-13hkk6o, .rc-page-detail .framer-13hkk6o { padding-left: 0 !important; align-items: center !important; }
+  .rc-page-detail .framer-13hkk6o > :not(.ssr-variant), .rc-page-detail .framer-13hkk6o > .ssr-variant > * { width: 660px !important; max-width: 100% !important; }
+}
