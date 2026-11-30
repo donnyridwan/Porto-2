@@ -140,7 +140,9 @@ for old, (_, title, cat, *_r) in PROJECTS.items():
     TEXT.append((OLD_TITLES[old], title, False))
     if old in OLD_CATS:
         TEXT.append((OLD_CATS[old], cat, False))
-CLIENT_LOGOS = ['Gandaria Studio', 'Upwork', 'Tappifyd', 'Aksantara Digital', 'Tupai Tech', 'Diponegoro University']
+# Teams I've Worked With: logo files in site/logos/ (exported from the Figma components "Logo / ...")
+CLIENT_LOGOS = [('Gandaria Studio', 'gandaria-studio.png'), ('Upwork', 'upwork.svg'), ('Tappifyd', 'tappifyd.svg'),
+                ('Aksantara Digital', 'aksantara-digital.png'), ('Tupai Tech', 'tupai-tech.svg')]
 SUBPAGE_TITLES = {'projects.html': 'Projects', 'services.html': 'Services', 'about.html': 'About', 'contact.html': 'Contact'}
 
 
@@ -261,11 +263,26 @@ def apply(path, extra_pairs=(), depth=0):
     # leftover hidden Framer badge
     for a in soup.select('a.__framer-badge'):
         (a.find_parent('div', id='__framer-badge-container') or a).decompose()
-    # client logos -> names (text tiles)
-    for i, wrap in enumerate(soup.find_all('div', attrs={'data-framer-name': 'Logo Wrapper'})):
-        wrap.clear()
-        wrap['class'] = wrap.get('class', []) + ['rc-logo-text']
-        span = soup.new_tag('span'); span.string = CLIENT_LOGOS[i % len(CLIENT_LOGOS)]; wrap.append(span)
+    # client logos (Figma: 5 white tiles with the company logos)
+    for grid in {w.parent for w in soup.find_all('div', attrs={'data-framer-name': 'Logo Wrapper'})}:
+        grid['class'] = [c for c in grid.get('class', []) if c != 'rc-logos'] + ['rc-logos']
+        for i, wrap in enumerate(grid.find_all('div', attrs={'data-framer-name': 'Logo Wrapper'}, recursive=False)):
+            if i >= len(CLIENT_LOGOS):
+                wrap.decompose(); continue
+            name, file = CLIENT_LOGOS[i]
+            slug = file.rsplit('.', 1)[0]
+            wrap.clear()
+            wrap['class'] = [c for c in wrap.get('class', []) if c not in ('rc-logo-text', 'rc-logo')] + ['rc-logo', f'rc-logo--{slug}']
+            wrap.append(soup.new_tag('img', src=f'{up}logos/{file}', alt=name, loading='lazy', decoding='async'))
+    # highlight quotes: the template indents them with spaces (room for a quote mark that is gone)
+    for h in soup.select('.framer-a1vquh h4'):
+        first = next(h.strings, None)
+        if first and first != first.lstrip():
+            first.replace_with(first.lstrip())
+    # page hook for page-specific CSS (Figma layouts differ per page)
+    if soup.body:
+        name = 'detail' if depth else os.path.basename(path).rsplit('.', 1)[0]
+        soup.body['class'] = [c for c in soup.body.get('class', []) if not c.startswith('rc-page-')] + [f'rc-page-{name}']
     # highlights cards: monogram instead of stock portraits; no star rating on the Dribbble card
     for card in soup.find_all('div', attrs={'data-framer-name': 'Avatar'}):
         comp = card.find_parent('div', class_='framer-EeCDC')
