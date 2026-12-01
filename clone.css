@@ -125,6 +125,7 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 /* Hero intro (content/intro.json): grey body copy with dark, softly underlined links */
 .rc-intro { max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
 .rc-intro p { --framer-paragraph-spacing: 0px; }
+.rc-intro p { font-size: 14px !important; line-height: 1.5 !important; --framer-font-size: 14px; }
 .rc-intro p { margin: 0; }
 /* body grey #767676 = lightest grey that still passes WCAG AA (4.5:1) on white; names and links black at 450, a touch heavier than the 400 text */
 .rc-intro p { color: #767676 !important; --framer-text-color: #767676; }
