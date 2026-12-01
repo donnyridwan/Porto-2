@@ -79,7 +79,7 @@ TEXT = [
     ('We craft brands and digital experiences that demand attention.', 'Design Engineer who designs and ships products that convert.', False),
     ("Great design isn't decoration", 'I bridge UI/UX design and front-end code. For 4+ years I have taken SaaS, fintech and e-commerce '
      'products from research and Figma prototypes to live, production-ready interfaces.', True),
-    ('From brand transformations to performance-driven', 'Design engineering case studies across SaaS, fintech, e-commerce and events: '
+    ('From brand transformations to performance-driven', 'Design engineering case studies across SaaS, fintech, e-commerce and\u00a0events: '
      'researched, prototyped, built and shipped with measurable results.', True),
     ('Clients', 'Experience', False),
     ('Trusted by Leading Brands', "Teams I've Worked With", False),
