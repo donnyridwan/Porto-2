@@ -190,3 +190,9 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
   .rc-page-detail .framer-yushdo .framer-13hkk6o, .rc-page-detail .framer-13hkk6o { padding-left: 0 !important; align-items: center !important; }
   .rc-page-detail .framer-13hkk6o > :not(.ssr-variant), .rc-page-detail .framer-13hkk6o > .ssr-variant > * { width: 660px !important; max-width: 100% !important; }
 }
+
+/* Nav (desktop): links right-aligned within the white left panel (logo left, Contact on the panel's 40px inner edge) */
+@media (min-width: 940px) {
+  nav.framer-AtH7D .framer-cnf378 { max-width: 520px !important; margin-right: auto !important; }
+  nav.framer-AtH7D .framer-nyfc28 { justify-content: flex-end !important; }
+}
