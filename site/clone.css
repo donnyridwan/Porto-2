@@ -152,10 +152,11 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 }
 
 /* Highlights: cards hug their text (no fixed 460px component, no space-between) */
-.framer-1ib2k8o { grid-auto-rows: auto !important; grid-template-rows: none !important; align-items: start !important; }
-.framer-1ib2k8o [class$="-container"], .framer-1ib2k8o .framer-EeCDC { height: auto !important; }
-.framer-1ib2k8o .framer-EeCDC { justify-content: flex-start !important; }
-.framer-1ib2k8o .framer-s0zk59 { flex: none !important; height: auto !important; justify-content: flex-start !important; gap: 16px; }
+/* both columns are as tall as the taller one; the quote card fills the leftover height (Figma: fill container) */
+.framer-1ib2k8o { grid-auto-rows: auto !important; grid-template-rows: none !important; align-items: stretch !important; }
+.framer-1ib2k8o [class$="-container"], .framer-1ib2k8o .framer-EeCDC { height: 100% !important; }
+.framer-1ib2k8o .framer-EeCDC { justify-content: flex-start !important; align-items: stretch !important; }
+.framer-1ib2k8o .framer-s0zk59 { flex: 1 0 auto !important; height: auto !important; justify-content: flex-start !important; gap: 16px; }
 
 /* Phones: 20px side padding like the Figma mobile frames */
 @media (max-width: 809.98px) {
