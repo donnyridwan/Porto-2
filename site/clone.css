@@ -170,6 +170,7 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
   .rc-page-projects .framer-1cirgnl { flex-direction: row !important; align-items: flex-start !important; gap: 40px !important; width: 100% !important; flex: 1 1 0 !important; }
   .rc-page-projects .framer-1cirgnl > :first-child { flex: 1 1 0 !important; width: auto !important; }
   .rc-page-projects .framer-1cirgnl > :last-child { flex: none !important; width: 359px !important; }
+  .rc-page-projects .framer-1ce02hg p { font-size: 14px !important; line-height: 1.5 !important; --framer-font-size: 14px; }
   .rc-page-projects .framer-yushdo :is(.framer-ahh7u, .framer-1ju5amf) { padding-left: 0 !important; }
   .rc-page-projects #projects .framer-ahh7u { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
   .rc-page-projects #projects .framer-ahh7u > * { min-width: 0; }
