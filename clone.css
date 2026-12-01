@@ -198,3 +198,6 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
   nav.framer-AtH7D .framer-cnf378 { max-width: 520px !important; margin-right: auto !important; }
   nav.framer-AtH7D .framer-nyfc28 { justify-content: flex-end !important; }
 }
+
+/* Projects page: footer lines up with the label-less content (Figma x=580); only the desktop footer has the 140px offset */
+@media (min-width: 1440px) { .rc-page-projects footer .framer-riu1uj { padding-left: 0 !important; } }
