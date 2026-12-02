@@ -46,12 +46,20 @@ def build(src, dst, depth):
     s = re.sub(r'href="\./(#[a-z]+)?"', lambda m: 'href="./index.html%s"' % (m.group(1) or ''), s)
     if depth: s = re.sub(r'href="\./([a-z0-9-]+)"', r'href="./\1.html"', s)
     # runtime replacement (appear animations, smooth anchor scroll)
-    s = s.replace('</head>', f'<link rel="stylesheet" href="{prefix}vendor/lenis.css"><link rel="stylesheet" href="{prefix}clone.css"></head>')
-    s = s.replace('</body>', f'<script src="{prefix}vendor/lenis.min.js" defer></script><script src="{prefix}clone.js" defer></script></body>')
+    # rc-motion: hide the animated blocks until clone.js has set their start state (no flash of the final
+    # layout); removed again after 3s if the scripts never run, and never set for reduced motion
+    pre = ('<script>(function(d){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+           'd.classList.add("rc-motion");setTimeout(function(){d.classList.remove("rc-motion")},3000)})(document.documentElement)</script>')
+    s = s.replace('</head>', f'<link rel="stylesheet" href="{prefix}vendor/lenis.css"><link rel="stylesheet" href="{prefix}clone.css">{pre}</head>')
+    s = s.replace('</body>', f'<script src="{prefix}vendor/lenis.min.js" defer></script><script src="{prefix}vendor/motion.min.js" defer></script>'
+                             f'<script src="{prefix}clone.js" defer></script></body>')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, 'w', encoding='utf-8').write(s)
 
 build(os.path.join(REF, 'index.html'), os.path.join(OUT, 'index.html'), 0)
+# customize.py regenerates index.html from this copy; refresh it so build changes (scripts, head) reach every page
+import shutil
+shutil.copy(os.path.join(OUT, 'index.html'), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index.pristine.html'))
 for f in sorted(os.listdir(os.path.join(REF, 'projects'))):
     build(os.path.join(REF, 'projects', f), os.path.join(OUT, 'projects', f), 1)
 json.dump(manifest, open(os.path.join(OUT, 'assets', 'manifest.json'), 'w'), indent=1)
