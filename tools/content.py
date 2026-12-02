@@ -35,7 +35,8 @@ PAGE_META = {
 PERSON_SCHEMA = {
     '@context': 'https://schema.org', '@type': 'Person', 'name': 'Donny Ridwan Setiawan', 'alternateName': 'Donny Rs',
     'jobTitle': 'Design Engineer', 'description': DESCRIPTION, 'url': 'https://donnyridwan.github.io/Porto-2/',
-    'email': 'mailto:halo@donnyridwan.my.id', 'sameAs': ['https://www.linkedin.com/in/donnyrs/', 'https://www.upwork.com/freelancers/donnyrs'],
+    'email': 'mailto:halo@donnyridwan.my.id', 'sameAs': ['https://www.linkedin.com/in/donnyrs/', 'https://www.upwork.com/freelancers/donnyrs',
+               'https://dribbble.com/Donny_Ridwan', 'https://www.figma.com/@donnyridwan'],
     'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Diponegoro University'},
     'knowsAbout': ['Design engineering', 'UI/UX design', 'Product design', 'Design systems', 'Figma', 'Prototyping',
                    'Front-end development', 'Conversion rate optimization', 'WordPress', 'Shopify', 'Web accessibility'],
