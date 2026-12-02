@@ -201,3 +201,6 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 
 /* Projects page: footer lines up with the label-less content (Figma x=580); only the desktop footer has the 140px offset */
 @media (min-width: 1440px) { .rc-page-projects footer .framer-riu1uj { padding-left: 0 !important; } }
+
+/* Motion: blocks that clone.js animates stay hidden until it has set their start state (see tools/build.py) */
+html.rc-motion .framer-yushdo > section, html.rc-motion .rc-cms, html.rc-motion .framer-13hkk6o > .ssr-variant > * { visibility: hidden; }
