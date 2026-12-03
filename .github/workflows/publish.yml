@@ -45,7 +45,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git clone --depth 1 --branch gh-pages "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" out
-          rsync -a --delete --exclude .git site/ out/
+          rsync -a --delete --exclude .git --exclude preview/ --exclude .nojekyll site/ out/
           cd out
           git add -A
           if git diff --cached --quiet; then echo "Nothing to deploy"; exit 0; fi
