@@ -5,7 +5,7 @@ import { SECTIONS } from '../data/site';
 import { getProjects } from '../lib/projects';
 interface Props { layout?: 'list' | 'grid'; featuredOnly?: boolean; }
 const { layout = 'list', featuredOnly = false } = Astro.props;
-const projects = getProjects().filter((p) => !featuredOnly || p.featured !== false);
+const projects = (await getProjects()).filter((p) => !featuredOnly || p.featured !== false);
 const s = SECTIONS.projects;
 ---
 <section class="section" id="projects">

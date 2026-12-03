@@ -1,5 +1,4 @@
-import { bodyPath, htmlPath, INDEX_PATH } from './config';
-import { commitFiles, FileChange, readFile } from './github';
+import { CMS_API } from './config';
 
 export interface Project {
   slug: string; title: string; category: string; client: string; year: string;
@@ -7,10 +6,10 @@ export interface Project {
 }
 export interface Body { blocks: unknown[]; html: string }
 export interface Item {
-  id: string;                 // stable id inside the CMS session
-  originalSlug: string | null; // slug in the repo (null = new project)
+  id: string;
+  originalSlug: string | null;
   data: Project;
-  body: Body | null;          // null until loaded
+  body: Body | null;
   bodyDirty: boolean;
 }
 export interface Workspace { items: Item[]; base: string; deleted: string[] }
@@ -21,21 +20,40 @@ export const emptyProject = (n: number): Project => ({
 });
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
-export const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+export const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'project';
 
 const serialize = (items: Item[]) => JSON.stringify({ projects: items.map((i) => i.data) }, null, 2) + '\n';
 
-export async function loadWorkspace(token: string): Promise<Workspace> {
-  const f = await readFile(token, INDEX_PATH);
-  const projects: Project[] = f ? JSON.parse(f.text).projects : [];
-  const items = projects.map((p) => ({ id: uid(), originalSlug: p.slug, data: p, body: null, bodyDirty: false }));
-  return { items, base: serialize(items), deleted: [] };
+interface DbProject extends Project {
+  blocks?: unknown[];
+  body_html?: string;
 }
 
-export async function loadBody(token: string, slug: string): Promise<Body> {
-  const [json, html] = await Promise.all([readFile(token, bodyPath(slug)), readFile(token, htmlPath(slug))]);
-  return { blocks: json ? JSON.parse(json.text) : [], html: html?.text ?? '' };
+export async function loadWorkspace(): Promise<Workspace> {
+  const res = await fetch(`${CMS_API}/projects`, { credentials: 'same-origin', cache: 'no-store' });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Gagal memuat project (${res.status})`);
+  const rows: DbProject[] = data.projects || [];
+  const items: Item[] = rows.map((r) => ({
+    id: uid(),
+    originalSlug: r.slug,
+    data: {
+      slug: r.slug,
+      title: r.title,
+      category: r.category || '',
+      client: r.client || '',
+      year: r.year || '',
+      industry: r.industry || '',
+      result: r.result || '',
+      summary: r.summary || '',
+      cover: r.cover || '',
+      featured: Boolean(r.featured),
+    },
+    body: { blocks: Array.isArray(r.blocks) ? r.blocks : [], html: r.body_html || '' },
+    bodyDirty: false,
+  }));
+  return { items, base: serialize(items), deleted: [] };
 }
 
 export function isIndexDirty(ws: Workspace) { return serialize(ws.items) !== ws.base; }
@@ -64,35 +82,26 @@ export function validate(ws: Workspace): string[] {
   return errors;
 }
 
-/** Build the file changes for a publish. Loads untouched bodies of renamed projects first. */
-export async function buildChanges(token: string, ws: Workspace): Promise<FileChange[]> {
-  const changes: FileChange[] = [];
-  const written = new Set<string>();
-  for (const it of ws.items) {
-    const renamed = it.originalSlug !== null && it.originalSlug !== it.data.slug;
-    if (!(it.bodyDirty || renamed || it.originalSlug === null)) continue;
-    const body = it.body ?? (it.originalSlug ? await loadBody(token, it.originalSlug) : { blocks: [], html: '' });
-    changes.push({ path: bodyPath(it.data.slug), content: JSON.stringify(body.blocks, null, 1) + '\n' });
-    changes.push({ path: htmlPath(it.data.slug), content: body.html });
-    written.add(it.data.slug);
-  }
-  const removed = [...ws.deleted, ...ws.items.filter((i) => i.originalSlug && i.originalSlug !== i.data.slug).map((i) => i.originalSlug!)];
-  for (const slug of removed) {
-    if (written.has(slug)) continue;
-    changes.push({ path: bodyPath(slug), content: null }, { path: htmlPath(slug), content: null });
-  }
-  changes.push({ path: INDEX_PATH, content: serialize(ws.items) });
-  return changes;
-}
-
-export async function publish(token: string, ws: Workspace, message: string): Promise<{ sha: string; ws: Workspace }> {
-  const changes = await buildChanges(token, ws);
-  const sha = await commitFiles(token, changes, message);
+export async function publish(ws: Workspace): Promise<Workspace> {
+  const res = await fetch(`${CMS_API}/projects`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      items: ws.items.map((i) => ({
+        originalSlug: i.originalSlug,
+        data: i.data,
+        body: i.bodyDirty || i.originalSlug === null ? i.body : null,
+      })),
+      deleted: ws.deleted,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Gagal menyimpan (${res.status})`);
   const items = ws.items.map((i) => ({ ...i, originalSlug: i.data.slug, bodyDirty: false }));
-  return { sha, ws: { items, base: serialize(items), deleted: [] } };
+  return { items, base: serialize(items), deleted: [] };
 }
 
-// ---- local draft (survives reloads until published) ----
 const DRAFT_KEY = 'cms.draft.v1';
 export const draft = {
   save(ws: Workspace) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(ws)); } catch { /* quota */ } },

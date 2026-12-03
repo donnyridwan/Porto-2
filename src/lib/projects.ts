@@ -1,19 +1,43 @@
-// Projects come from the CMS: content/projects.json (meta) + content/projects/<slug>.html (body exported by the
-// editor) or <slug>.json (editor blocks, used until the project is saved from the editor once).
+// Projects come from Neon Postgres (when DATABASE_URL is set) with fallback to content/projects.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse, HTMLElement } from 'node-html-parser';
+import { ensureSchema, getSql } from './db';
 import { url } from './paths';
 
 export interface Project {
   slug: string; title: string; category?: string; cover?: string; client?: string; year?: string;
   industry?: string; result?: string; summary?: string; featured?: boolean;
+  blocks?: unknown[]; body_html?: string;
 }
 
 const CONTENT = process.env.CONTENT_DIR || path.join(process.cwd(), 'content');   // CONTENT_DIR: build from another checkout (tests)
 const LOCAL = /^(uploads|assets)\//;
 
-export function getProjects(): Project[] {
+export async function getProjects(): Promise<Project[]> {
+  if (process.env.DATABASE_URL) {
+    await ensureSchema();
+    const sql = getSql();
+    const rows = await sql`
+      SELECT slug, title, category, cover, client, year, industry, result, summary, featured, blocks, body_html
+      FROM projects
+      ORDER BY position ASC
+    `;
+    return rows.map((r) => ({
+      slug: String(r.slug),
+      title: String(r.title),
+      category: r.category ? String(r.category) : '',
+      cover: r.cover ? String(r.cover) : '',
+      client: r.client ? String(r.client) : '',
+      year: r.year ? String(r.year) : '',
+      industry: r.industry ? String(r.industry) : '',
+      result: r.result ? String(r.result) : '',
+      summary: r.summary ? String(r.summary) : '',
+      featured: Boolean(r.featured),
+      blocks: Array.isArray(r.blocks) ? r.blocks : [],
+      body_html: r.body_html ? String(r.body_html) : '',
+    }));
+  }
   return JSON.parse(fs.readFileSync(path.join(CONTENT, 'projects.json'), 'utf8')).projects;
 }
 
@@ -80,7 +104,14 @@ function clean(raw: string, title: string): string {
   return root.toString();
 }
 
-export function getBody(p: Project): string {
+export async function getBody(p: Project): Promise<string> {
+  if (process.env.DATABASE_URL) {
+    let raw = p.body_html ?? '';
+    if (!raw.trim() && Array.isArray(p.blocks) && p.blocks.length) {
+      raw = blocksHtml(p.blocks);
+    }
+    return clean(raw, p.title);
+  }
   const h = path.join(CONTENT, 'projects', `${p.slug}.html`);
   const j = path.join(CONTENT, 'projects', `${p.slug}.json`);
   let raw = fs.existsSync(h) ? fs.readFileSync(h, 'utf8') : '';

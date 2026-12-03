@@ -1,32 +1,35 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AuthFile, loadAuthFile, session, setup, unlock } from './auth';
-import { OWNER, REPO, SITE_URL } from './config';
+import { getAuthStatus, loginAdmin, logoutAdmin, setupAdmin } from './auth';
+import { SITE_URL } from './config';
 import Editor from './editor/Editor';
-import { checkAccess, runForCommit } from './github';
 import {
-  changeCount, draft, emptyProject, isItemDirty, Item, loadBody, loadWorkspace, Project, publish, slugify, uid, validate, type Workspace as WorkspaceData,
+  changeCount, draft, emptyProject, isItemDirty, Item, loadWorkspace, Project, publish, slugify, uid, validate, type Workspace as WorkspaceData,
 } from './store';
 import { displayUrl, uploadFile } from './upload';
 
-type Screen = { kind: 'loading' } | { kind: 'setup'; reset?: boolean } | { kind: 'login'; file: AuthFile } | { kind: 'app'; token: string };
+type Screen = { kind: 'loading' } | { kind: 'setup' } | { kind: 'login' } | { kind: 'app'; username: string };
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>({ kind: 'loading' });
 
   const boot = useCallback(async () => {
-    const saved = session.get();
-    if (saved) {
-      try { await checkAccess(saved); setScreen({ kind: 'app', token: saved }); return; } catch { session.clear(); }
+    try {
+      const status = await getAuthStatus();
+      if (status.authenticated && status.username) {
+        setScreen({ kind: 'app', username: status.username });
+      } else {
+        setScreen(status.hasUser ? { kind: 'login' } : { kind: 'setup' });
+      }
+    } catch {
+      setScreen({ kind: 'login' });
     }
-    const file = await loadAuthFile();
-    setScreen(file ? { kind: 'login', file } : { kind: 'setup' });
   }, []);
   useEffect(() => { boot(); }, [boot]);
 
   if (screen.kind === 'loading') return <div className="center-screen"><div className="spinner" /></div>;
-  if (screen.kind === 'setup') return <SetupScreen reset={screen.reset} onDone={(token) => { session.set(token); setScreen({ kind: 'app', token }); }} onCancel={screen.reset ? boot : undefined} />;
-  if (screen.kind === 'login') return <LoginScreen file={screen.file} onLogin={(token) => { session.set(token); setScreen({ kind: 'app', token }); }} onReset={() => setScreen({ kind: 'setup', reset: true })} />;
-  return <Workspace token={screen.token} onLogout={() => { session.clear(); boot(); }} />;
+  if (screen.kind === 'setup') return <SetupScreen onDone={(username) => setScreen({ kind: 'app', username })} />;
+  if (screen.kind === 'login') return <LoginScreen onLogin={(username) => setScreen({ kind: 'app', username })} />;
+  return <Workspace onLogout={async () => { await logoutAdmin().catch(() => {}); boot(); }} />;
 }
 
 // ---------------------------------------------------------------- auth screens
@@ -43,7 +46,7 @@ function AuthCard({ title, subtitle, children }: { title: string; subtitle?: str
   );
 }
 
-function LoginScreen({ file, onLogin, onReset }: { file: AuthFile; onLogin: (t: string) => void; onReset: () => void }) {
+function LoginScreen({ onLogin }: { onLogin: (username: string) => void }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -52,57 +55,58 @@ function LoginScreen({ file, onLogin, onReset }: { file: AuthFile; onLogin: (t: 
     <AuthCard title="Masuk" subtitle="Kelola project di portfolio kamu.">
       <form onSubmit={async (e) => {
         e.preventDefault(); setBusy(true); setError('');
-        try { onLogin(await unlock(file, username, password)); } catch (err) { setError((err as Error).message); setBusy(false); }
+        try {
+          const res = await loginAdmin(username, password);
+          onLogin(res.username);
+        } catch (err) {
+          setError((err as Error).message);
+          setBusy(false);
+        }
       }}>
         <label>Username<input autoFocus autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required /></label>
         <label>Password<input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
         {error && <div className="error">{error}</div>}
         <button className="btn primary block" disabled={busy}>{busy ? 'Memeriksa…' : 'Masuk'}</button>
       </form>
-      <button className="link-btn" onClick={onReset}>Lupa password? Atur ulang dengan token GitHub</button>
     </AuthCard>
   );
 }
 
-function SetupScreen({ reset, onDone, onCancel }: { reset?: boolean; onDone: (t: string) => void; onCancel?: () => void }) {
-  const [token, setToken] = useState('');
+function SetupScreen({ onDone }: { onDone: (username: string) => void }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   return (
-    <AuthCard title={reset ? 'Atur ulang login' : 'Siapkan CMS'} subtitle="Cukup sekali. Setelah ini kamu masuk hanya dengan username dan password.">
-      <ol className="steps">
-        <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">GitHub → Fine-grained token baru</a>.</li>
-        <li>Repository access: <b>Only select repositories</b> → <b>{OWNER}/{REPO}</b>.</li>
-        <li>Permissions → Repository: <b>Contents: Read and write</b> (opsional: <b>Actions: Read-only</b> untuk status publish).</li>
-        <li>Generate, lalu tempel token di bawah.</li>
-      </ol>
+    <AuthCard title="Siapkan CMS" subtitle="Buat akun admin untuk mengelola project di Neon & Cloudinary.">
       <form onSubmit={async (e) => {
         e.preventDefault(); setError('');
-        if (password.length < 10) { setError('Password minimal 10 karakter.'); return; }
+        if (password.length < 8) { setError('Password minimal 8 karakter.'); return; }
         if (password !== confirm) { setError('Konfirmasi password tidak sama.'); return; }
         setBusy(true);
-        try { await setup(token.trim(), username, password); onDone(token.trim()); } catch (err) { setError((err as Error).message); setBusy(false); }
+        try {
+          const res = await setupAdmin(username, password);
+          onDone(res.username);
+        } catch (err) {
+          setError((err as Error).message);
+          setBusy(false);
+        }
       }}>
-        <label>Token GitHub<input value={token} onChange={(e) => setToken(e.target.value)} placeholder="github_pat_…" required autoComplete="off" spellCheck={false} /></label>
-        <label>Username<input value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" /></label>
+        <label>Username<input autoFocus value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" /></label>
         <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password" /></label>
         <label>Ulangi password<input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required autoComplete="new-password" /></label>
         {error && <div className="error">{error}</div>}
         <button className="btn primary block" disabled={busy}>{busy ? 'Menyimpan…' : 'Simpan & masuk'}</button>
-        {onCancel && <button type="button" className="link-btn" onClick={onCancel}>Kembali ke halaman masuk</button>}
       </form>
-      <p className="fineprint">Token disimpan terenkripsi dengan password kamu (AES-256, PBKDF2 600k). Gunakan password yang panjang dan unik.</p>
     </AuthCard>
   );
 }
 
 // ---------------------------------------------------------------- workspace
-type PublishState = { phase: 'idle' } | { phase: 'committing' } | { phase: 'building'; sha: string; url?: string } | { phase: 'done'; sha: string } | { phase: 'queued'; sha: string } | { phase: 'error'; message: string };
+type PublishState = { phase: 'idle' } | { phase: 'committing' } | { phase: 'done' } | { phase: 'error'; message: string };
 
-function Workspace({ token, onLogout }: { token: string; onLogout: () => void }) {
+function Workspace({ onLogout }: { onLogout: () => void }) {
   const [ws, setWs] = useState<WorkspaceData | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [error, setError] = useState('');
@@ -113,29 +117,21 @@ function Workspace({ token, onLogout }: { token: string; onLogout: () => void })
   useEffect(() => {
     (async () => {
       try {
-        const remote = await loadWorkspace(token);
+        const remote = await loadWorkspace();
         const local = draft.load();
         const ws = local && changeCount(local) > 0 ? local : remote;
         if (ws === local) setRestored(true);
         setWs(ws); setActiveId(ws.items[0]?.id ?? null);
       } catch (e) { setError((e as Error).message); }
     })();
-  }, [token]);
+  }, []);
 
   useEffect(() => { if (ws) { changeCount(ws) ? draft.save(ws) : draft.clear(); } }, [ws]);
 
   const active = ws?.items.find((i) => i.id === activeId) ?? null;
 
-  // lazy-load the body of the open project
-  useEffect(() => {
-    if (!active || active.body || !active.originalSlug) return;
-    const id = active.id, slug = active.originalSlug;
-    loadBody(token, slug).then((body) => setWs((w) => w && ({ ...w, items: w.items.map((i) => (i.id === id && !i.body ? { ...i, body } : i)) })))
-      .catch((e) => setError((e as Error).message));
-  }, [active, token]);
-
   const update = (id: string, fn: (i: Item) => Item) => setWs((w) => w && ({ ...w, items: w.items.map((i) => (i.id === id ? fn(i) : i)) }));
-  const upload = useCallback((file: File) => uploadFile(token, file), [token]);
+  const upload = useCallback((file: File) => uploadFile(file), []);
 
   if (error) return <div className="center-screen"><div className="auth-card"><h1>Gagal memuat</h1><p className="error">{error}</p><button className="btn" onClick={() => location.reload()}>Coba lagi</button></div></div>;
   if (!ws) return <div className="center-screen"><div className="spinner" /></div>;
@@ -158,18 +154,15 @@ function Workspace({ token, onLogout }: { token: string; onLogout: () => void })
   };
   const discard = async () => {
     if (!confirm('Buang semua perubahan yang belum dipublish?')) return;
-    draft.clear(); const remote = await loadWorkspace(token); setWs(remote); setActiveId(remote.items[0]?.id ?? null); setRestored(false);
+    draft.clear(); const remote = await loadWorkspace(); setWs(remote); setActiveId(remote.items[0]?.id ?? null); setRestored(false);
   };
   const doPublish = async () => {
     const errs = validate(ws); setErrors(errs); if (errs.length) return;
     setPub({ phase: 'committing' });
     try {
-      const names = ws.items.filter((i) => isItemDirty(ws, i)).map((i) => i.data.title);
-      const msg = `CMS: ${names.length ? `update ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` +${names.length - 3}` : ''}` : ws.deleted.length ? 'delete projects' : 'reorder projects'}`;
-      const { sha, ws: next } = await publish(token, ws, msg);
-      // keep loaded bodies, mark everything clean
+      const next = await publish(ws);
       setWs(next); draft.clear(); setRestored(false);
-      setPub({ phase: 'building', sha });
+      setPub({ phase: 'done' });
     } catch (e) { setPub({ phase: 'error', message: (e as Error).message }); }
   };
 
@@ -183,7 +176,7 @@ function Workspace({ token, onLogout }: { token: string; onLogout: () => void })
             {count > 0 ? <span className="status dirty">{count} perubahan belum dipublish</span> : <span className="status">Semua tersimpan</span>}
             {count > 0 && <button className="btn ghost" onClick={discard}>Buang</button>}
             {active?.originalSlug && <a className="btn ghost" href={`${SITE_URL}projects/${active.originalSlug}.html`} target="_blank" rel="noreferrer">Lihat ↗</a>}
-            <button className="btn primary" disabled={count === 0 || pub.phase === 'committing'} onClick={doPublish}>{pub.phase === 'committing' ? 'Publishing…' : 'Publish'}</button>
+            <button className="btn primary" disabled={count === 0 || pub.phase === 'committing'} onClick={doPublish}>{pub.phase === 'committing' ? 'Menyimpan…' : 'Publish'}</button>
           </div>
         </header>
         {restored && <div className="banner">Draft yang belum dipublish dipulihkan dari browser ini. <button className="link-btn" onClick={() => setRestored(false)}>Tutup</button></div>}
@@ -195,7 +188,7 @@ function Workspace({ token, onLogout }: { token: string; onLogout: () => void })
             upload={upload} />
         ) : <div className="empty">Belum ada project. <button className="link-btn" onClick={addProject}>Buat project baru</button></div>}
       </main>
-      <PublishToast state={pub} token={token} onClose={() => setPub({ phase: 'idle' })} onUpdate={setPub} />
+      <PublishToast state={pub} onClose={() => setPub({ phase: 'idle' })} />
     </div>
   );
 }
@@ -316,31 +309,11 @@ function AutoTextarea({ value, onChange, className, placeholder }: { value: stri
   return <textarea ref={ref} rows={1} className={className} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />;
 }
 
-function PublishToast({ state, token, onClose, onUpdate }: { state: PublishState; token: string; onClose: () => void; onUpdate: (s: PublishState) => void }) {
-  useEffect(() => {
-    if (state.phase !== 'building') return;
-    let stop = false; let tries = 0;
-    const tick = async () => {
-      if (stop) return;
-      const run = await runForCommit(token, state.sha);
-      if (stop) return;
-      tries++;
-      if (run?.status === 'completed') { onUpdate(run.conclusion === 'success' ? { phase: 'done', sha: state.sha } : { phase: 'error', message: `Build gagal (${run.conclusion}). Lihat detail di GitHub Actions.` }); return; }
-      if (!run && tries >= 4) { onUpdate({ phase: 'queued', sha: state.sha }); return; } // token without "Actions: read"
-      if (run && run.url !== state.url) onUpdate({ ...state, url: run.url });
-      if (tries > 60) { onUpdate({ phase: 'queued', sha: state.sha }); return; } // ~5 min
-      setTimeout(tick, 5000);
-    };
-    const t = setTimeout(tick, 4000);
-    return () => { stop = true; clearTimeout(t); };
-  }, [state, token, onUpdate]);
-
+function PublishToast({ state, onClose }: { state: PublishState; onClose: () => void }) {
   if (state.phase === 'idle' || state.phase === 'committing') return null;
   return (
     <div className={`toast ${state.phase}`}>
-      {state.phase === 'building' && <><div className="spinner small" /> <div><b>Tersimpan.</b> Website sedang dibangun ulang (±1–2 menit)…{state.url && <> <a href={state.url} target="_blank" rel="noreferrer">detail</a></>}</div></>}
-      {state.phase === 'done' && <><span>✅</span><div><b>Selesai dibangun.</b> Website ter-update dalam ±1 menit. <a href={SITE_URL} target="_blank" rel="noreferrer">Buka website ↗</a></div></>}
-      {state.phase === 'queued' && <><span>✅</span><div><b>Tersimpan.</b> Website ter-update otomatis dalam ±2 menit. <a href={SITE_URL} target="_blank" rel="noreferrer">Buka website ↗</a></div></>}
+      {state.phase === 'done' && <><span>✅</span><div><b>Berhasil dipublish!</b> Perubahan langsung live di website. <a href={SITE_URL} target="_blank" rel="noreferrer">Buka website ↗</a></div></>}
       {state.phase === 'error' && <><span>⚠️</span><div><b>Publish gagal.</b> {state.message}</div></>}
       <button className="icon-btn" onClick={onClose}>✕</button>
     </div>

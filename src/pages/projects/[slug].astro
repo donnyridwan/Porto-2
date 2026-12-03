@@ -7,14 +7,15 @@ import type { Project } from '../../lib/projects';
 import { NAME } from '../../data/site';
 import { url, srcset } from '../../lib/paths';
 
-export function getStaticPaths() {
-  const all = getProjects();
-  return all.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: all.length > 1 ? all[(i + 1) % all.length] : null } }));
-}
-interface Props { project: Project; next: Project | null; }
-const { project: p, next } = Astro.props;
+const rawSlug = Astro.params.slug || '';
+const slug = rawSlug.replace(/\.html$/, '');
+const all = await getProjects();
+const idx = all.findIndex((item) => item.slug === slug);
+if (idx === -1) return new Response(null, { status: 404, statusText: 'Not found' });
+const p = all[idx];
+const next = all.length > 1 ? all[(idx + 1) % all.length] : null;
 const facts = [['Client', p.client], ['Year', p.year], ['Industry', p.industry], ['Result', p.result]] as const;
-const body = getBody(p);
+const body = await getBody(p);
 ---
 <Base title={`${p.title} | ${NAME}`} description={metaDescription(p.summary || '')} path={`projects/${p.slug}.html`}
       bodyClass="page-detail" ogImage={p.cover}>

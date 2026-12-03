@@ -16,9 +16,12 @@ export function srcset(src: string): string | undefined {
   if (!m) return undefined;
   if (!listing) {
     listing = new Map();
-    for (const f of fs.readdirSync(path.join(PUBLIC, 'assets'))) {
-      const v = f.match(/^(.+)-(512|1024|2048)\.\w+$/);
-      if (v) listing.set(v[1], [...(listing.get(v[1]) || []), f]);
+    const assetsDir = path.join(PUBLIC, 'assets');
+    if (fs.existsSync(assetsDir)) {
+      for (const f of fs.readdirSync(assetsDir)) {
+        const v = f.match(/^(.+)-(512|1024|2048)\.\w+$/);
+        if (v) listing.set(v[1], [...(listing.get(v[1]) || []), f]);
+      }
     }
   }
   const variants = (listing.get(m[2]) || []).sort((a, b) => parseInt(a.split('-').pop()!) - parseInt(b.split('-').pop()!));

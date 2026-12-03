@@ -1,6 +1,4 @@
-import { RAW_BASE, UPLOAD_DIR } from './config';
-import { bytesToBase64, putFile } from './github';
-import { slugify } from './store';
+import { CMS_API } from './config';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_SIDE = 2400;
@@ -16,23 +14,29 @@ async function toWebp(file: File): Promise<Blob> {
   return blob && blob.size < file.size ? blob : file;
 }
 
-/** Upload a file to public/uploads/ and return its site-relative path (e.g. "uploads/2026-11/photo-ab12.webp"). */
-export async function uploadFile(token: string, file: File): Promise<string> {
+/** Upload a file to Cloudinary via /api/cms/upload and return its HTTPS URL. */
+export async function uploadFile(file: File): Promise<string> {
   const isRaster = /^image\/(png|jpe?g|webp|bmp|avif)$/.test(file.type);
   const blob = isRaster ? await toWebp(file) : file;
   if (blob.size > MAX_BYTES) throw new Error(`File terlalu besar (maks ${MAX_BYTES / 1024 / 1024} MB).`);
-  const dot = file.name.lastIndexOf('.');
-  const base = slugify(dot > 0 ? file.name.slice(0, dot) : file.name).slice(0, 40);
-  const ext = blob !== file ? 'webp' : (dot > 0 ? file.name.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, '') : 'bin');
-  const month = new Date().toISOString().slice(0, 7);
-  const rel = `uploads/${month}/${base}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
-  const bytes = new Uint8Array(await blob.arrayBuffer());
-  await putFile(token, `${UPLOAD_DIR}/${rel.slice('uploads/'.length)}`, bytesToBase64(bytes), `CMS: upload ${file.name}`);
-  return rel;
+
+  const form = new FormData();
+  const outFile = blob === file ? file : new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' });
+  form.append('file', outFile);
+
+  const res = await fetch(`${CMS_API}/upload`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    body: form,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.url) throw new Error(data.error || `Upload gagal (${res.status})`);
+  return String(data.url);
 }
 
-/** Files are stored site-relative; show them from the repository so new uploads appear before the site rebuilds. */
+/** External URLs (Cloudinary) pass through; local paths resolve relative to site root. */
 export function displayUrl(url: string): string {
-  if (/^(uploads|assets)\//.test(url)) return `${RAW_BASE}/public/${url}`;
+  if (/^(https?:|data:|\/)/.test(url)) return url;
+  if (/^(uploads|assets)\//.test(url)) return `../${url}`;
   return url;
 }
