@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** Site base path, e.g. "/Porto-2/" (or "/Porto-2/preview/" for the preview build). */
+/** Site base path ("/" on Vercel). */
 export const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 
 /** Turn a site-relative path ("assets/x.avif", "projects.html") into a base-prefixed URL. Absolute URLs pass through. */

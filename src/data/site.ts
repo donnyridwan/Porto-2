@@ -1,6 +1,6 @@
 // All site copy in one place. Project case studies come from the CMS (content/projects.json + content/projects/).
 
-export const SITE_URL = 'https://donnyridwan.github.io/Porto-2/';
+export const SITE_URL = 'https://porto-2-theta.vercel.app/';
 export const NAME = 'Donny Ridwan';
 export const FULL_NAME = 'Donny Ridwan Setiawan';
 export const LOGO = 'Donny Rs';

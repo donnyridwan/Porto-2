@@ -3,11 +3,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
-// Served on Vercel (BASE=/) or GitHub Pages (default /Porto-2/).
-// build.format 'file' keeps the URLs: /projects.html, /projects/<slug>.html
+// Served on Vercel at the domain root. Old *.html URLs are mapped in src/middleware.ts.
 export default defineConfig({
   site: 'https://porto-2-theta.vercel.app',
-  base: process.env.BASE || '/Porto-2/',
+  base: process.env.BASE || '/',
   output: 'server',
   adapter: vercel(),
   trailingSlash: 'ignore',
