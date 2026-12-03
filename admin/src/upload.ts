@@ -1,16 +1,19 @@
 import { CMS_API } from './config';
 
 const MAX_BYTES = 20 * 1024 * 1024;
-const MAX_SIDE = 2400;
+// Images are re-encoded as WebP no wider than 2400px. Only the width is capped: a tall page screenshot keeps its full
+// width (capping the longest side shrank one to 448px wide). Height stays within the 16,384px canvas limit.
+const MAX_WIDTH = 2400;
+const MAX_HEIGHT = 16000;
 
 async function toWebp(file: File): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, MAX_WIDTH / bitmap.width, MAX_HEIGHT / bitmap.height);
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/webp', 0.86));
+  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/webp', 0.9));
   return blob && blob.size < file.size ? blob : file;
 }
 
