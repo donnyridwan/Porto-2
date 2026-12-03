@@ -2,7 +2,7 @@ name: Build & publish site
 
 # Runs on every push to main (e.g. "Publish" in the CMS at /admin/): builds the Astro site and the CMS admin,
 # then deploys dist/ to the gh-pages branch, which GitHub Pages serves. Uploads and the CMS login alone don't
-# rebuild; the next publish includes them. /preview/ on gh-pages belongs to preview.yml and is left alone.
+# rebuild; the next publish includes them.
 on:
   push:
     branches: [main]
@@ -46,7 +46,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git clone --depth 1 --branch gh-pages "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" out
-          rsync -a --delete --exclude .git --exclude preview/ dist/ out/
+          rsync -a --delete --exclude .git dist/ out/
           cd out
           git add -A
           if git diff --cached --quiet; then echo "Nothing to deploy"; exit 0; fi

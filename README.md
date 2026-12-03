@@ -59,9 +59,8 @@ builds the site from another content folder.
 
 ## Deploy
 
-* `main` → `.github/workflows/publish.yml` → `gh-pages` root (https://donnyridwan.github.io/Porto-2/).
-* `astro` (while it is being reviewed) → `.github/workflows/preview.yml` → `gh-pages/preview/`
-  (https://donnyridwan.github.io/Porto-2/preview/, noindex; its CMS edits the `astro` branch).
+Every push to `main` runs `.github/workflows/publish.yml`: it builds the CMS admin and the Astro site and deploys
+`dist/` to the `gh-pages` branch, which GitHub Pages serves at https://donnyridwan.github.io/Porto-2/.
 
 ## Figma
 
