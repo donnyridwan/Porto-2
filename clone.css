@@ -206,6 +206,4 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 /* Motion: blocks that clone.js animates stay hidden until it has set their start state (see tools/build.py) */
 html.rc-motion .framer-yushdo > section, html.rc-motion .rc-cms, html.rc-motion .framer-13hkk6o > .ssr-variant > * { visibility: hidden; }
 
-/* How I Work: on hover the two halves of a card join into one (clone.js animates gap + corners); hairline at the seam */
-.framer-rXHFB .framer-m48jc6 { box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0); transition: box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
-.framer-rXHFB.rc-joined .framer-m48jc6 { box-shadow: inset 0 1px 0 rgba(0, 0, 0, .06); }
+/* How I Work: on hover the two halves of a card join into one seamless card (clone.js animates gap + corners) */
