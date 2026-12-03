@@ -144,7 +144,7 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 .rc-logo--upwork img { height: 17.5px; }
 .rc-logo--tappifyd img { height: 20px; }
 .rc-logo--aksantara-digital img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
-.rc-logo--tupai-tech img { height: 40px; }
+.rc-logo--tupai-tech img { height: 34px; }
 @media (max-width: 939.98px) {
   .rc-logos { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .rc-logo--tupai-tech { grid-column: 1 / -1; }
@@ -157,6 +157,7 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 .framer-1ib2k8o [class$="-container"], .framer-1ib2k8o .framer-EeCDC { height: 100% !important; }
 .framer-1ib2k8o .framer-EeCDC { justify-content: flex-start !important; align-items: stretch !important; }
 .framer-1ib2k8o .framer-s0zk59 { flex: 1 0 auto !important; height: auto !important; justify-content: flex-start !important; gap: 16px; }
+@media (min-width: 940px) { .framer-1ib2k8o { min-height: 360px; } }  /* taller block; the quote cards take up the extra height */
 
 /* Phones: 20px side padding like the Figma mobile frames */
 @media (max-width: 809.98px) {
@@ -204,3 +205,7 @@ nav.rc-menu-open [data-framer-name^="Hamburger"] > .framer-17lvu8f { top: 14px !
 
 /* Motion: blocks that clone.js animates stay hidden until it has set their start state (see tools/build.py) */
 html.rc-motion .framer-yushdo > section, html.rc-motion .rc-cms, html.rc-motion .framer-13hkk6o > .ssr-variant > * { visibility: hidden; }
+
+/* How I Work: on hover the two halves of a card join into one (clone.js animates gap + corners); hairline at the seam */
+.framer-rXHFB .framer-m48jc6 { box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0); transition: box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
+.framer-rXHFB.rc-joined .framer-m48jc6 { box-shadow: inset 0 1px 0 rgba(0, 0, 0, .06); }

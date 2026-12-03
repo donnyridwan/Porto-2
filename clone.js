@@ -85,6 +85,20 @@
       animate(img, { scale: 1.04 }, { duration: 0.6, ease: EASE });
       return function () { animate(img, { scale: 1 }, { duration: 0.6, ease: EASE }); };
     });
+    // How I Work cards: the top card and its label card close the 6px gap and square the corners they share
+    M.hover('.framer-rXHFB', function (card) {
+      var top = card.children[0], bottom = card.children[1];
+      if (!top || !bottom) return;
+      var join = function (on) {
+        var o = { duration: 0.45, ease: EASE }, r = on ? '0px' : '20px';
+        card.classList.toggle('rc-joined', on);
+        animate(card, { gap: on ? '0px' : '6px' }, o);
+        animate(top, { borderBottomLeftRadius: r, borderBottomRightRadius: r }, o);
+        animate(bottom, { borderTopLeftRadius: r, borderTopRightRadius: r }, o);
+      };
+      join(true);
+      return function () { join(false); };
+    });
     M.hover('.rc-logo', function (tile) {
       animate(tile, { y: -2 }, { duration: 0.3, ease: EASE });
       return function () { animate(tile, { y: 0 }, { duration: 0.3, ease: EASE }); };
