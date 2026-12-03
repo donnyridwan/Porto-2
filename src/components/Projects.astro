@@ -1,0 +1,18 @@
+---
+import SectionHead from './SectionHead.astro';
+import ProjectCard from './ProjectCard.astro';
+import { SECTIONS } from '../data/site';
+import { getProjects } from '../lib/projects';
+interface Props { layout?: 'list' | 'grid'; featuredOnly?: boolean; }
+const { layout = 'list', featuredOnly = false } = Astro.props;
+const projects = getProjects().filter((p) => !featuredOnly || p.featured !== false);
+const s = SECTIONS.projects;
+---
+<section class="section" id="projects">
+  <SectionHead label={s.label} title={s.title} intro={s.intro} />
+  <div class="section-list">
+    <div class:list={['cards', `cards--${layout}`]}>
+      {projects.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
+    </div>
+  </div>
+</section>

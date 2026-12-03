@@ -1,0 +1,14 @@
+---
+import Headline from './Headline.astro';
+import Intro from './Intro.astro';
+import Button from './Button.astro';
+import { url } from '../lib/paths';
+interface Props { headline: string; }
+const { headline } = Astro.props;
+---
+<Headline text={headline} />
+<div class="hero-spacer"></div>
+<div class="hero-bottom">
+  <Intro />
+  <Button href={url('contact.html')} label="Let's Talk" />
+</div>

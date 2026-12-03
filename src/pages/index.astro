@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroPanel from '../components/HeroPanel.astro';
+import Projects from '../components/Projects.astro';
+import Teams from '../components/Teams.astro';
+import Process from '../components/Process.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Highlights from '../components/Highlights.astro';
+import Contact from '../components/Contact.astro';
+import { PAGES, PERSON_SCHEMA } from '../data/site';
+const m = PAGES.index;
+---
+<Base title={m.title} description={m.description} path="" bodyClass="page-index" schema={PERSON_SCHEMA}>
+  <HeroPanel slot="left" headline={m.headline} />
+  <div class="right-inner">
+    <Projects layout="list" featuredOnly />
+    <Teams />
+    <Process />
+    <Services />
+    <About />
+    <Highlights />
+    <Contact />
+  </div>
+</Base>

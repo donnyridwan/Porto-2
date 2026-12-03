@@ -1,2 +1,6 @@
 runs/*/screenshots/
 runs/*/diff/
+node_modules/
+dist/
+.astro/
+public/admin/

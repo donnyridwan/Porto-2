@@ -1,0 +1,24 @@
+---
+import SectionHead from './SectionHead.astro';
+import { PROCESS, SECTIONS } from '../data/site';
+const s = SECTIONS.process;
+---
+<section class="section" id="process">
+  <SectionHead label={s.label} title={s.title} intro={s.intro} />
+  <div class="section-list">
+    <div class="steps">
+      {PROCESS.map((step, i) => (
+        <div class="step" data-reveal data-join>
+          <div class="step-main">
+            <p class="num">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="t-h3">{step.title}</h3>
+          </div>
+          <div class="step-foot">
+            <span class="dots" aria-hidden="true">{PROCESS.map((_, k) => <i class:list={{ on: k <= i }}></i>)}</span>
+            <p class="t-small">{step.tag}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

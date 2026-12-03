@@ -1,0 +1,23 @@
+---
+import SectionHead from './SectionHead.astro';
+import { EDUCATION, EXPERIENCE, SECTIONS } from '../data/site';
+const s = SECTIONS.experience;
+---
+<section class="section" id="experience">
+  <SectionHead label={s.label} title={s.title} intro={s.intro} />
+  <div class="section-list">
+    {EXPERIENCE.map((x) => (
+      <article class="xp" data-reveal>
+        <div class="xp-row"><h3 class="t-h3">{x.company}</h3><p class="xp-dates">{x.dates}</p></div>
+        <div class="xp-row"><p class="xp-role">{x.role}</p><p class="xp-place">{x.place}</p></div>
+        <ul>{x.points.map((pt) => <li>{pt}</li>)}</ul>
+      </article>
+    ))}
+    <p class="xp-label" data-reveal>Education</p>
+    <article class="xp" data-reveal>
+      <div class="xp-row"><h3 class="t-h3">{EDUCATION.company}</h3><p class="xp-dates">{EDUCATION.dates}</p></div>
+      <div class="xp-row"><p class="xp-role">{EDUCATION.role}</p><p class="xp-place">{EDUCATION.place}</p></div>
+      <p class="xp-tag">{EDUCATION.tag}</p>
+    </article>
+  </div>
+</section>

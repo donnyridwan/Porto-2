@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroPanel from '../components/HeroPanel.astro';
+import Projects from '../components/Projects.astro';
+import Teams from '../components/Teams.astro';
+import { PAGES } from '../data/site';
+const m = PAGES.projects;
+---
+<Base title={m.title} description={m.description} path="projects.html" current="projects.html" bodyClass="page-projects">
+  <HeroPanel slot="left" headline={m.headline} />
+  <div class="right-inner">
+    <Projects layout="grid" />
+    <Teams />
+  </div>
+</Base>

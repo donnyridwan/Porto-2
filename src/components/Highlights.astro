@@ -1,0 +1,30 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import { HIGHLIGHTS, SECTIONS } from '../data/site';
+const s = SECTIONS.highlights;
+---
+<section class="section" id="highlights">
+  <SectionHead label={s.label} title={s.title} intro={s.intro} />
+  <div class="section-list">
+    <div class="hl">
+      {HIGHLIGHTS.map((h) => {
+        const head = (
+          <div class="hl-head" data-reveal>
+            <span class="mono" aria-hidden="true">{h.letter}</span>
+            <div><p class="hl-name">{h.name}</p><p class="hl-meta">{h.meta}</p></div>
+          </div>
+        );
+        const quote = (
+          <div class="hl-quote" data-reveal>
+            {h.stars && <span class="stars" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" />)}</span>}
+            <h4 class="t-quote">{h.quote}</h4>
+          </div>
+        );
+        return h.headFirst
+          ? <div class="hl-col">{head}{quote}</div>
+          : <div class="hl-col hl-col--quote-first">{quote}{head}</div>;
+      })}
+    </div>
+  </div>
+</section>

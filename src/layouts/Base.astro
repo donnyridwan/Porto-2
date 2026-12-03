@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { FAVICON, OG_IMAGE, PERSON_SCHEMA, SITE_URL } from '../data/site';
+import { url } from '../lib/paths';
+
+interface Props {
+  title: string; description: string; path: string;   // path: page file relative to the site root, '' for home
+  current?: string; bodyClass?: string; ogImage?: string; schema?: Record<string, unknown> | null;
+}
+const { title, description, path, current, bodyClass, ogImage = OG_IMAGE, schema = null } = Astro.props;
+const canonical = SITE_URL + path;
+const image = SITE_URL + ogImage;
+const noindex = import.meta.env.PUBLIC_NOINDEX === '1';   // preview builds must not compete with the live site
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
+  <link rel="icon" href={url(FAVICON)} />
+  <link rel="apple-touch-icon" href={url(FAVICON)} />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  <script is:inline>
+    // start states for the motion script (hidden until it runs; dropped after 3s if it never does)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-motion');
+      setTimeout(function () { document.documentElement.classList.remove('js-motion'); }, 3000);
+    }
+  </script>
+</head>
+<body class={bodyClass}>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <Nav current={current} />
+  <div class="shell">
+    <aside class="left"><slot name="left" /></aside>
+    <main class="right" id="main"><slot /></main>
+  </div>
+  <Footer />
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</body>
+</html>

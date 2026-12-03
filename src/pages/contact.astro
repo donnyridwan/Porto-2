@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroPanel from '../components/HeroPanel.astro';
+import Contact from '../components/Contact.astro';
+import { PAGES } from '../data/site';
+const m = PAGES.contact;
+---
+<Base title={m.title} description={m.description} path="contact.html" current="contact.html" bodyClass="page-contact">
+  <HeroPanel slot="left" headline={m.headline} />
+  <div class="right-inner">
+    <Contact />
+  </div>
+</Base>

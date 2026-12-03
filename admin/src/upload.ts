@@ -16,7 +16,7 @@ async function toWebp(file: File): Promise<Blob> {
   return blob && blob.size < file.size ? blob : file;
 }
 
-/** Upload a file to site/uploads/ and return its site-relative path (e.g. "uploads/2026-11/photo-ab12.webp"). */
+/** Upload a file to public/uploads/ and return its site-relative path (e.g. "uploads/2026-11/photo-ab12.webp"). */
 export async function uploadFile(token: string, file: File): Promise<string> {
   const isRaster = /^image\/(png|jpe?g|webp|bmp|avif)$/.test(file.type);
   const blob = isRaster ? await toWebp(file) : file;
@@ -33,6 +33,6 @@ export async function uploadFile(token: string, file: File): Promise<string> {
 
 /** Files are stored site-relative; show them from the repository so new uploads appear before the site rebuilds. */
 export function displayUrl(url: string): string {
-  if (/^(uploads|assets)\//.test(url)) return `${RAW_BASE}/site/${url}`;
+  if (/^(uploads|assets)\//.test(url)) return `${RAW_BASE}/public/${url}`;
   return url;
 }

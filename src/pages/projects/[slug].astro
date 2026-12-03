@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Headline from '../../components/Headline.astro';
+import Button from '../../components/Button.astro';
+import { getBody, getProjects, metaDescription } from '../../lib/projects';
+import type { Project } from '../../lib/projects';
+import { NAME } from '../../data/site';
+import { url, srcset } from '../../lib/paths';
+
+export function getStaticPaths() {
+  const all = getProjects();
+  return all.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: all.length > 1 ? all[(i + 1) % all.length] : null } }));
+}
+interface Props { project: Project; next: Project | null; }
+const { project: p, next } = Astro.props;
+const facts = [['Client', p.client], ['Year', p.year], ['Industry', p.industry], ['Result', p.result]] as const;
+const body = getBody(p);
+---
+<Base title={`${p.title} | ${NAME}`} description={metaDescription(p.summary || '')} path={`projects/${p.slug}.html`}
+      bodyClass="page-detail" ogImage={p.cover}>
+  <Fragment slot="left">
+    <Headline text={p.title} />
+    <dl class="facts">
+      {facts.map(([k, v]) => <div class="fact"><dt>{k}</dt><dd>{v || 'N/A'}</dd></div>)}
+    </dl>
+    <div class="hero-spacer"></div>
+    <div class="hero-bottom">
+      {p.summary && <p class="t-small hero-summary">{p.summary}</p>}
+      <Button href={url('contact.html')} label="Let's Talk" />
+    </div>
+  </Fragment>
+  <div class="detail-col">
+    <div class="rc-cms" set:html={body} />
+    {next && (
+      <a class="next" href={url(`projects/${next.slug}.html`)} data-reveal data-card>
+        <div class="next-media">{next.cover && <img src={url(next.cover)} srcset={srcset(next.cover)} sizes="300px" alt={next.title} loading="lazy" decoding="async" />}</div>
+        <div class="next-text"><p class="next-label">Next</p><p class="next-title">{next.title}</p></div>
+      </a>
+    )}
+  </div>
+</Base>

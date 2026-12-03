@@ -1,0 +1,16 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import { ABOUT_IMAGE, SECTIONS } from '../data/site';
+import { url, srcset } from '../lib/paths';
+const s = SECTIONS.about;
+---
+<section class="section" id="about">
+  <SectionHead label={s.label} title={s.title} intro={s.intro} />
+  <div class="section-list">
+    <div class="about-media" data-reveal>
+      <img src={url(ABOUT_IMAGE.src)} srcset={srcset(ABOUT_IMAGE.src)} sizes="(min-width: 1200px) 660px, 100vw" alt={ABOUT_IMAGE.alt} loading="lazy" decoding="async" data-zoom />
+      <span class="play" aria-hidden="true"><Icon name="play" /></span>
+    </div>
+  </div>
+</section>

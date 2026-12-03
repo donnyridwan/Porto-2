@@ -1,0 +1,11 @@
+---
+// h1 split into words and characters so the load animation can stagger them (words never break apart).
+interface Props { text: string; class?: string; }
+const { text, class: cls } = Astro.props;
+const words = text.split(' ');
+---
+<h1 class:list={['t-h1 hero-title', cls]} aria-label={text}>
+  {words.map((w, i) => (
+    <Fragment><span class="w" aria-hidden="true">{[...w].map((c) => <span class="c">{c}</span>)}</span>{i < words.length - 1 && ' '}</Fragment>
+  ))}
+</h1>

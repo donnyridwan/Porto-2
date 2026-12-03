@@ -1,0 +1,16 @@
+---
+import SectionHead from './SectionHead.astro';
+import { SECTIONS, TEAMS } from '../data/site';
+import { url } from '../lib/paths';
+const s = SECTIONS.teams;
+---
+<section class="section" id="teams">
+  <SectionHead label={s.label} title={s.title} />
+  <div class="section-list">
+    <div class="logos">
+      {TEAMS.map((t) => (
+        <div class:list={['logo', `logo--${t.key}`]} data-reveal data-lift><img src={url(t.logo)} alt={t.name} loading="lazy" decoding="async" /></div>
+      ))}
+    </div>
+  </div>
+</section>

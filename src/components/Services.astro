@@ -1,0 +1,23 @@
+---
+import SectionHead from './SectionHead.astro';
+import { SECTIONS, SERVICES } from '../data/site';
+import { url, srcset } from '../lib/paths';
+const s = SECTIONS.services;
+---
+<section class="section" id="services">
+  <SectionHead label={s.label} title={s.title} intro={s.intro} />
+  <div class="section-list">
+    {SERVICES.map((sv, i) => (
+      <div class="service" data-reveal>
+        <div class="service-main">
+          <p class="num">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="t-h3">{sv.title}</h3>
+        </div>
+        <div class="service-side">
+          <p class="t-small">{sv.text}</p>
+          <div class="thumbs">{sv.thumbs.map((t) => <img src={url(t.src)} srcset={srcset(t.src)} sizes="50px" alt={t.alt} width="50" height="50" loading="lazy" decoding="async" />)}</div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

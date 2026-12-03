@@ -1,0 +1,10 @@
+---
+import SectionHead from './SectionHead.astro';
+import Button from './Button.astro';
+import { EMAIL, LINKS, SECTIONS } from '../data/site';
+const s = SECTIONS.contact;
+---
+<section class="section" id="contact">
+  <SectionHead label={s.label} title={s.title} intro={s.intro} />
+  <div class="contact-actions" data-reveal><Button href={LINKS.email} label={EMAIL} /></div>
+</section>

@@ -1,0 +1,15 @@
+---
+import type { Project } from '../lib/projects';
+import { url, srcset } from '../lib/paths';
+interface Props { project: Project; eager?: boolean; }
+const { project: p, eager } = Astro.props;
+---
+<a class="card" href={url(`projects/${p.slug}.html`)} data-reveal data-card>
+  <div class="card-media">
+    {p.cover && <img src={url(p.cover)} srcset={srcset(p.cover)} sizes="(min-width: 1200px) 660px, (min-width: 810px) 45vw, 100vw" alt={p.title} loading={eager ? 'eager' : 'lazy'} decoding="async" data-zoom />}
+  </div>
+  <div class="card-cap">
+    <p class="card-title">{p.title}</p>
+    {p.category && <p class="card-cat">{p.category}</p>}
+  </div>
+</a>

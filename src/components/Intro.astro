@@ -1,0 +1,22 @@
+---
+// Left-panel intro. Paragraph text uses [label](url) links; [label]() shows the name without a link.
+import { INTRO } from '../data/site';
+const parts = (s: string) => {
+  const out: { t: string; href?: string; name?: boolean }[] = [];
+  let last = 0;
+  for (const m of s.matchAll(/\[([^\]]+)\]\(([^)\s]*)\)/g)) {
+    out.push({ t: s.slice(last, m.index) });
+    out.push(m[2] ? { t: m[1], href: m[2] } : { t: m[1], name: true });
+    last = m.index! + m[0].length;
+  }
+  out.push({ t: s.slice(last) });
+  return out;
+};
+---
+<div class="intro">
+  {INTRO.map((p) => (
+    <p>{parts(p).map((x) => x.href
+      ? <a href={x.href} {...(x.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{x.t}</a>
+      : x.name ? <span class="name">{x.t}</span> : x.t)}</p>
+  ))}
+</div>

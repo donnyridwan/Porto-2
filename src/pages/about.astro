@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroPanel from '../components/HeroPanel.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Highlights from '../components/Highlights.astro';
+import Teams from '../components/Teams.astro';
+import { PAGES } from '../data/site';
+const m = PAGES.about;
+---
+<Base title={m.title} description={m.description} path="about.html" current="about.html" bodyClass="page-about">
+  <HeroPanel slot="left" headline={m.headline} />
+  <div class="right-inner">
+    <About />
+    <Experience />
+    <Highlights />
+    <Teams />
+  </div>
+</Base>

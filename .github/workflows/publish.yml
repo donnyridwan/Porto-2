@@ -1,13 +1,14 @@
 name: Build & publish site
 
-# Runs on every push to main (e.g. "Publish" in the CMS at /admin/) and deploys site/ to gh-pages,
-# which GitHub Pages serves. Uploads alone don't rebuild; the next publish includes them.
+# Runs on every push to main (e.g. "Publish" in the CMS at /admin/): builds the Astro site and the CMS admin,
+# then deploys dist/ to the gh-pages branch, which GitHub Pages serves. Uploads and the CMS login alone don't
+# rebuild; the next publish includes them. /preview/ on gh-pages belongs to preview.yml and is left alone.
 on:
   push:
     branches: [main]
     paths-ignore:
-      - 'site/uploads/**'
-      - 'admin/**'
+      - 'public/uploads/**'
+      - 'cms/**'
       - '**.md'
   workflow_dispatch:
 
@@ -15,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: publish
+  group: gh-pages
   cancel-in-progress: false
 
 jobs:
@@ -24,19 +25,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            admin/package-lock.json
 
-      - name: Install dependencies
-        run: pip install beautifulsoup4==4.15.0
+      - name: Build CMS admin
+        run: cd admin && npm ci && npx vite build --outDir ../public/admin --emptyOutDir
 
       - name: Build site
-        run: |
-          python3 tools/build.py
-          python3 tools/customize.py
-          python3 tools/content.py
-          python3 tools/cms.py
+        run: npm ci && npm run build
 
       - name: Deploy to gh-pages
         env:
@@ -45,7 +46,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git clone --depth 1 --branch gh-pages "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" out
-          rsync -a --delete --exclude .git site/ out/
+          rsync -a --delete --exclude .git --exclude preview/ dist/ out/
           cd out
           git add -A
           if git diff --cached --quiet; then echo "Nothing to deploy"; exit 0; fi

@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Built into site/admin/ so GitHub Pages serves it at /Porto-2/admin/
+// Built into public/admin/ (npm run build:admin) so Astro copies it to /Porto-2/admin/
 export default defineConfig({
   plugins: [react()],
   base: './',
-  build: { outDir: '../site/admin', emptyOutDir: true, chunkSizeWarningLimit: 4000 },
+  build: { outDir: '../public/admin', emptyOutDir: true, chunkSizeWarningLimit: 4000 },
 });
