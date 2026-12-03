@@ -14,16 +14,18 @@ const idx = all.findIndex((item) => item.slug === slug);
 if (idx === -1) return new Response(null, { status: 404, statusText: 'Not found' });
 const p = all[idx];
 const next = all.length > 1 ? all[(idx + 1) % all.length] : null;
-const facts = [['Client', p.client], ['Year', p.year], ['Industry', p.industry], ['Result', p.result]] as const;
+// rows left empty in the CMS are not shown
+const facts = ([['Client', p.client], ['Year', p.year], ['Industry', p.industry], ['Result', p.result]] as const)
+  .filter(([, v]) => v && v.trim());
 const body = await getBody(p);
 ---
 <Base title={`${p.title} | ${NAME}`} description={metaDescription(p.summary || '')} path={`projects/${p.slug}.html`}
       bodyClass="page-detail" ogImage={p.cover}>
   <Fragment slot="left">
     <Headline text={p.title} />
-    <dl class="facts">
-      {facts.map(([k, v]) => <div class="fact"><dt>{k}</dt><dd>{v || 'N/A'}</dd></div>)}
-    </dl>
+    {facts.length > 0 && <dl class="facts">
+      {facts.map(([k, v]) => <div class="fact"><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>}
     <div class="hero-spacer"></div>
     <div class="hero-bottom">
       {p.summary && <p class="t-small hero-summary">{p.summary}</p>}
