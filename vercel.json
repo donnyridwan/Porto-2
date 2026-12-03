@@ -1,9 +1,5 @@
 {
   "rewrites": [
-    { "source": "/projects.html", "destination": "/projects" },
-    { "source": "/services.html", "destination": "/services" },
-    { "source": "/about.html", "destination": "/about" },
-    { "source": "/contact.html", "destination": "/contact" },
     { "source": "/admin", "destination": "/admin/index.html" },
     { "source": "/admin/", "destination": "/admin/index.html" }
   ]
