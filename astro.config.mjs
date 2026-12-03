@@ -10,7 +10,6 @@ export default defineConfig({
   base: process.env.BASE || '/Porto-2/',
   output: 'server',
   adapter: vercel(),
-  build: { format: 'file' },
   trailingSlash: 'ignore',
   integrations: process.env.PUBLIC_NOINDEX === '1' ? [] : [sitemap()],
   devToolbar: { enabled: false },
