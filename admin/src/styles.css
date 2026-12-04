@@ -152,3 +152,18 @@ a { color: inherit; }
 
 /* Editor divider: a light hairline, the same colour the site uses (.rc-cms hr in src/styles/global.css) */
 .bn-editor [data-content-type="divider"] hr { border-top: 1px solid rgba(0, 0, 0, 0.1); }
+
+/* Custom properties ("Figma", "Live website", ...) */
+.prop-extra { position: relative; }
+.prop-name { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: inherit; color: var(--muted); padding: 0; }
+.prop-name::placeholder { color: #c1c0bd; }
+.prop-extra .prop-label:focus-within { background: #fff; box-shadow: 0 0 0 1px rgba(35, 131, 226, .5), 0 0 0 4px rgba(35, 131, 226, .12); }
+.prop-extra .prop-label:hover { background: var(--hover); }
+.prop-open, .prop-remove, .prop-add { border: 0; background: none; cursor: pointer; }
+.prop-open, .prop-remove { flex: none; width: 28px; height: 30px; margin-top: 2px; display: grid; place-items: center; border-radius: 4px; color: var(--muted); text-decoration: none; font-size: 15px; }
+.prop-open:hover, .prop-remove:hover { background: var(--hover); color: var(--text); }
+.prop-remove { opacity: 0; }
+.prop-extra:hover .prop-remove, .prop-remove:focus-visible { opacity: 1; }
+.prop-add { align-self: flex-start; margin: 2px 0 4px; padding: 6px; border-radius: 4px; color: var(--muted); font-size: 14px; }
+.prop-add:hover { background: var(--hover); color: var(--text); }
+@media (hover: none) { .prop-remove { opacity: 1; } }

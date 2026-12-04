@@ -3,7 +3,7 @@ import { getAuthStatus, loginAdmin, logoutAdmin, setupAdmin } from './auth';
 import { SITE_URL } from './config';
 import Editor from './editor/Editor';
 import {
-  changeCount, draft, emptyProject, isItemDirty, Item, loadWorkspace, Project, publish, slugify, uid, validate, type Workspace as WorkspaceData,
+  changeCount, draft, emptyProject, type ExtraProp, isItemDirty, Item, loadWorkspace, Project, publish, slugify, uid, validate, type Workspace as WorkspaceData,
 } from './store';
 import { displayUrl, uploadFile } from './upload';
 
@@ -248,6 +248,7 @@ function ProjectPage({ item, items, onMeta, onBody, upload }: {
 }) {
   const p = item.data;
   const set = <K extends keyof Project>(k: K, v: Project[K]) => onMeta({ ...p, [k]: v });
+  const setExtra = (i: number, x: ExtraProp) => set('extra', p.extra.map((y, k) => (k === i ? x : y)));
   const slugLocked = useRef(item.originalSlug !== null || p.slug !== emptySlug(p.slug));
   const [coverBusy, setCoverBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -276,6 +277,19 @@ function ProjectPage({ item, items, onMeta, onBody, upload }: {
                 : <input className="prop-input" value={String(p[f.key])} placeholder={f.placeholder} onChange={(e) => set(f.key, e.target.value as never)} />}
             </div>
           ))}
+          {p.extra.map((x, i) => (
+            <div className="prop prop-extra" key={i}>
+              <div className="prop-label"><span>{isUrl(x.value) ? '🔗' : '▫️'}</span>
+                <input className="prop-name" value={x.label} placeholder="Nama properti" autoFocus={!x.label && !x.value}
+                  onChange={(e) => setExtra(i, { ...x, label: e.target.value })} />
+              </div>
+              <input className="prop-input" value={x.value} placeholder="Isi, atau tempel link (mis. https://figma.com/…)"
+                onChange={(e) => setExtra(i, { ...x, value: e.target.value })} />
+              {isUrl(x.value) && <a className="prop-open" href={toHref(x.value)} target="_blank" rel="noreferrer" title="Buka link">↗</a>}
+              <button className="prop-remove" type="button" title="Hapus properti" onClick={() => set('extra', p.extra.filter((_, k) => k !== i))}>×</button>
+            </div>
+          ))}
+          <button className="prop-add" type="button" onClick={() => set('extra', [...p.extra, { label: '', value: '' }])}>＋ Tambah properti</button>
           <div className="prop">
             <div className="prop-label"><span>🏠</span>Tampil di Home</div>
             <label className="switch"><input type="checkbox" checked={p.featured} onChange={(e) => set('featured', e.target.checked)} /><span /> <em className="muted">{p.featured ? 'Ya' : 'Tidak (hanya di halaman Projects)'}</em></label>
@@ -298,6 +312,9 @@ function ProjectPage({ item, items, onMeta, onBody, upload }: {
   );
 }
 const emptySlug = (s: string) => (s.startsWith('untitled-project') ? s : '');
+// same rule the site uses to show a property value as a link
+const isUrl = (v: string) => /^(https?:\/\/)?(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(v.trim());
+const toHref = (v: string) => (/^https?:/i.test(v.trim()) ? v.trim() : `https://${v.trim()}`);
 
 function TitleInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return <AutoTextarea className="title-input" value={value} placeholder="Untitled" onChange={(v) => onChange(v.replace(/\n/g, ' '))} />;

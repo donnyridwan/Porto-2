@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ request }) => {
   await ensureSchema();
   const sql = getSql();
   const rows = await sql`
-    SELECT slug, title, category, cover, client, year, industry, result, summary, featured, blocks, body_html
+    SELECT slug, title, category, cover, client, year, industry, result, summary, featured, blocks, body_html, extra
     FROM projects
     ORDER BY position ASC
   `;
@@ -30,6 +30,7 @@ interface SaveItem {
     result?: string;
     summary?: string;
     featured?: boolean;
+    extra?: { label?: string; value?: string }[];
   };
   body?: { blocks?: unknown[]; html?: string } | null;
 }
@@ -58,12 +59,16 @@ export const POST: APIRoute = async ({ request }) => {
   for (let idx = 0; idx < items.length; idx++) {
     const it = items[idx];
     const d = it.data;
+    // custom properties: keep rows that have a name or a value, trimmed, at most 20
+    const extra = JSON.stringify((Array.isArray(d.extra) ? d.extra : [])
+      .map((x) => ({ label: String(x?.label ?? '').trim().slice(0, 60), value: String(x?.value ?? '').trim().slice(0, 500) }))
+      .filter((x) => x.label || x.value).slice(0, 20));
     if (it.body) {
       await sql`
-        INSERT INTO projects (slug, position, title, category, cover, client, year, industry, result, summary, featured, blocks, body_html, updated_at)
+        INSERT INTO projects (slug, position, title, category, cover, client, year, industry, result, summary, featured, extra, blocks, body_html, updated_at)
         VALUES (
           ${d.slug}, ${idx}, ${d.title}, ${d.category || ''}, ${d.cover || ''}, ${d.client || ''},
-          ${d.year || ''}, ${d.industry || ''}, ${d.result || ''}, ${d.summary || ''}, ${Boolean(d.featured)},
+          ${d.year || ''}, ${d.industry || ''}, ${d.result || ''}, ${d.summary || ''}, ${Boolean(d.featured)}, ${extra}::jsonb,
           ${JSON.stringify(it.body.blocks ?? [])}::jsonb, ${it.body.html ?? ''}, now()
         )
         ON CONFLICT (slug) DO UPDATE SET
@@ -77,16 +82,17 @@ export const POST: APIRoute = async ({ request }) => {
           result = EXCLUDED.result,
           summary = EXCLUDED.summary,
           featured = EXCLUDED.featured,
+          extra = EXCLUDED.extra,
           blocks = EXCLUDED.blocks,
           body_html = EXCLUDED.body_html,
           updated_at = now()
       `;
     } else {
       await sql`
-        INSERT INTO projects (slug, position, title, category, cover, client, year, industry, result, summary, featured, updated_at)
+        INSERT INTO projects (slug, position, title, category, cover, client, year, industry, result, summary, featured, extra, updated_at)
         VALUES (
           ${d.slug}, ${idx}, ${d.title}, ${d.category || ''}, ${d.cover || ''}, ${d.client || ''},
-          ${d.year || ''}, ${d.industry || ''}, ${d.result || ''}, ${d.summary || ''}, ${Boolean(d.featured)}, now()
+          ${d.year || ''}, ${d.industry || ''}, ${d.result || ''}, ${d.summary || ''}, ${Boolean(d.featured)}, ${extra}::jsonb, now()
         )
         ON CONFLICT (slug) DO UPDATE SET
           position = EXCLUDED.position,
@@ -99,6 +105,7 @@ export const POST: APIRoute = async ({ request }) => {
           result = EXCLUDED.result,
           summary = EXCLUDED.summary,
           featured = EXCLUDED.featured,
+          extra = EXCLUDED.extra,
           updated_at = now()
       `;
     }

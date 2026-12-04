@@ -39,6 +39,8 @@ export function ensureSchema(): Promise<void> {
           created_at TIMESTAMPTZ NOT NULL DEFAULT now()
         )
       `;
+      // custom properties added in the CMS ("Figma", "Live website", ...): [{ label, value }]
+      await sql`ALTER TABLE projects ADD COLUMN IF NOT EXISTS extra JSONB NOT NULL DEFAULT '[]'::jsonb`;
     })().catch((err) => {
       schemaReady = null;
       throw err;

@@ -15,8 +15,16 @@ if (idx === -1) return new Response(null, { status: 404, statusText: 'Not found'
 const p = all[idx];
 const next = all.length > 1 ? all[(idx + 1) % all.length] : null;
 // rows left empty in the CMS are not shown
-const facts = ([['Client', p.client], ['Year', p.year], ['Industry', p.industry], ['Result', p.result]] as const)
-  .filter(([, v]) => v && v.trim());
+const facts: [string, string][] = ([['Client', p.client], ['Year', p.year], ['Industry', p.industry], ['Result', p.result],
+  ...(p.extra || []).map((x) => [x.label, x.value])] as [string, string | undefined][])
+  .filter(([k, v]) => k && k.trim() && v && v.trim()) as [string, string][];
+// a value that is a web address is shown as a link with its domain ("figma.com ↗")
+const asLink = (v: string) => {
+  const t = v.trim();
+  if (!/^(https?:\/\/)?(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(t)) return null;   // full URL or a bare domain (figma.com/…, mysite.com)
+  const href = /^https?:/i.test(t) ? t : `https://${t}`;
+  try { return { href, text: new URL(href).hostname.replace(/^www\./, '') }; } catch { return null; }
+};
 const body = await getBody(p);
 ---
 <Base title={`${p.title} | ${NAME}`} description={metaDescription(p.summary || '')} path={`projects/${p.slug}.html`}
@@ -24,7 +32,12 @@ const body = await getBody(p);
   <Fragment slot="left">
     <Headline text={p.title} />
     {facts.length > 0 && <dl class="facts">
-      {facts.map(([k, v]) => <div class="fact"><dt>{k}</dt><dd>{v}</dd></div>)}
+      {facts.map(([k, v]) => {
+        const link = asLink(v);
+        return <div class="fact"><dt>{k}</dt><dd>{link
+          ? <a class="fact-link" href={link.href} target="_blank" rel="noopener">{link.text}<span aria-hidden="true"> ↗</span></a>
+          : v}</dd></div>;
+      })}
     </dl>}
     <div class="hero-spacer"></div>
     <div class="hero-bottom">

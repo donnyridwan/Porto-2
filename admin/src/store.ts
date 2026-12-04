@@ -1,8 +1,11 @@
 import { CMS_API } from './config';
 
+/** A property added in the CMS beside the built-in ones, e.g. { label: 'Figma', value: 'https://figma.com/…' }. */
+export interface ExtraProp { label: string; value: string }
 export interface Project {
   slug: string; title: string; category: string; client: string; year: string;
   industry: string; result: string; summary: string; cover: string; featured: boolean;
+  extra: ExtraProp[];
 }
 export interface Body { blocks: unknown[]; html: string }
 export interface Item {
@@ -16,7 +19,7 @@ export interface Workspace { items: Item[]; base: string; deleted: string[] }
 
 export const emptyProject = (n: number): Project => ({
   slug: `untitled-project${n > 1 ? `-${n}` : ''}`, title: 'Untitled project', category: '', client: '', year: String(new Date().getFullYear()),
-  industry: '', result: '', summary: '', cover: '', featured: true,
+  industry: '', result: '', summary: '', cover: '', featured: true, extra: [],
 });
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
@@ -49,6 +52,7 @@ export async function loadWorkspace(): Promise<Workspace> {
       summary: r.summary || '',
       cover: r.cover || '',
       featured: Boolean(r.featured),
+      extra: Array.isArray(r.extra) ? r.extra.map((x) => ({ label: String(x?.label ?? ''), value: String(x?.value ?? '') })) : [],
     },
     body: { blocks: Array.isArray(r.blocks) ? r.blocks : [], html: r.body_html || '' },
     bodyDirty: false,
@@ -105,6 +109,14 @@ export async function publish(ws: Workspace): Promise<Workspace> {
 const DRAFT_KEY = 'cms.draft.v1';
 export const draft = {
   save(ws: Workspace) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(ws)); } catch { /* quota */ } },
-  load(): Workspace | null { try { const s = localStorage.getItem(DRAFT_KEY); return s ? JSON.parse(s) : null; } catch { return null; } },
+  load(): Workspace | null {
+    try {
+      const s = localStorage.getItem(DRAFT_KEY);
+      if (!s) return null;
+      const ws = JSON.parse(s) as Workspace;
+      ws.items.forEach((i) => { if (!Array.isArray(i.data.extra)) i.data.extra = []; });   // drafts saved before custom properties
+      return ws;
+    } catch { return null; }
+  },
   clear() { try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ } },
 };

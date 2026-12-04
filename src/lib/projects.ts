@@ -8,6 +8,7 @@ import { url } from './paths';
 export interface Project {
   slug: string; title: string; category?: string; cover?: string; client?: string; year?: string;
   industry?: string; result?: string; summary?: string; featured?: boolean;
+  extra?: { label: string; value: string }[];   // custom properties from the CMS
   blocks?: unknown[]; body_html?: string;
 }
 
@@ -19,7 +20,7 @@ export async function getProjects(): Promise<Project[]> {
     await ensureSchema();
     const sql = getSql();
     const rows = await sql`
-      SELECT slug, title, category, cover, client, year, industry, result, summary, featured, blocks, body_html
+      SELECT slug, title, category, cover, client, year, industry, result, summary, featured, blocks, body_html, extra
       FROM projects
       ORDER BY position ASC
     `;
@@ -34,6 +35,7 @@ export async function getProjects(): Promise<Project[]> {
       result: r.result ? String(r.result) : '',
       summary: r.summary ? String(r.summary) : '',
       featured: Boolean(r.featured),
+      extra: Array.isArray(r.extra) ? r.extra.map((x: any) => ({ label: String(x?.label ?? ''), value: String(x?.value ?? '') })) : [],
       blocks: Array.isArray(r.blocks) ? r.blocks : [],
       body_html: r.body_html ? String(r.body_html) : '',
     }));

@@ -259,6 +259,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .fact { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #ebebeb; }
 .fact dt { font: 400 14.08px/1.5 var(--font-sans); color: var(--text); }
 .fact dd { margin: 0; font: 500 14.08px/1.5 var(--font-sans); color: var(--black); text-align: right; }
+.fact-link { border-bottom: 1px solid #b5b5b5; transition: border-color .2s; }
+.fact-link:hover { border-bottom-color: var(--black); }
 .detail-col { width: 100%; max-width: 660px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px; }
 .next { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--white); border-radius: 24px; padding: 10px; }
 .next-media { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; }
