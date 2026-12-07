@@ -166,11 +166,12 @@ export const ABOUT_IMAGE = { src: 'assets/VU60jWpaqvGEgb1WwvYYGfnUPM.avif', alt:
 
 // About: photo board of talks and events (replaces the video). Five photos, in board order:
 // back-left, front-left, centre (on top), back-right, front-right. Photos are cropped to 4:3.
+// title and date are optional: an empty caption keeps the white polaroid strip.
 export const MOMENTS = {
   items: [
-    { src: 'assets/EU0e4k2UvOWdh9yuLre8tYKwlqY.avif', title: 'Event title', date: 'Jan 2026', alt: 'Donny speaking at an event' },
+    { src: 'assets/moment-tree.webp', title: '', date: '', alt: 'Donny hanging from a tree branch in the forest' },
     { src: 'assets/tfsxehVgfNQ7YsAF744gwIh4LUA.avif', title: 'Event title', date: 'Jan 2026', alt: 'Donny speaking at an event' },
-    { src: 'assets/2cYs6XdN76PJd7ZFmKzOwBhwNA.avif', title: 'Event title', date: 'Jun 2026', alt: 'Donny speaking at an event' },
+    { src: 'assets/moment-helmet.webp', title: '', date: '', alt: 'Donny in a white full-face helmet' },
     { src: 'assets/pjxI5M0LWPFJAo2Vcwx6EsJ4JQ.avif', title: 'Event title', date: 'Apr 2026', alt: 'Donny speaking at an event' },
     { src: 'assets/Lz5HvNlsTCijXrOwyKlbXSRvFGc.avif', title: 'Event title', date: 'Jan 2026', alt: 'Donny speaking at an event' },
   ],
