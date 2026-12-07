@@ -43,6 +43,10 @@ export async function getProjects(): Promise<Project[]> {
   return JSON.parse(fs.readFileSync(path.join(CONTENT, 'projects.json'), 'utf8')).projects;
 }
 
+/** A project's categories: the CMS stores several as "Design, Development". */
+export const categoriesOf = (p: Project): string[] =>
+  (p.category || '').split(',').map((c) => c.trim()).filter(Boolean);
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function inline(content: unknown): string {

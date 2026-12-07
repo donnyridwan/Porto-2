@@ -77,7 +77,7 @@ if (chips.length && cards.length) {
   const norm = (v: string) => v.trim().toLowerCase();
   const apply = (value: string, instant = false) => {
     chips.forEach((c) => c.setAttribute('aria-pressed', String(norm(c.dataset.filter || '') === norm(value))));
-    const keep = (c: HTMLElement) => !value || norm(c.dataset.category || '') === norm(value);
+    const keep = (c: HTMLElement) => !value || (c.dataset.category || '').split('|').some((x) => norm(x) === norm(value));   // a card can sit in several
     const out = cards.filter((c) => !c.hidden && !keep(c));
     const into = cards.filter((c) => c.hidden && keep(c));
     const swap = () => {

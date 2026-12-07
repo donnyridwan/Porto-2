@@ -237,16 +237,19 @@ function Sidebar({ ws, activeId, onSelect, onAdd, onRemove, onMove, onLogout }: 
 // the site's Projects filter shows these, in this order
 const CATEGORIES = ['Design', 'Development', 'Shopify'];
 
+// several can be picked; stored as "Design, Development" (always in the order above)
 function CategoryPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  const cur = value.trim();
-  const legacy = cur && !CATEGORIES.some((c) => c.toLowerCase() === cur.toLowerCase());
+  const parts = value.split(',').map((c) => c.trim()).filter(Boolean);
+  const has = (c: string) => parts.some((x) => x.toLowerCase() === c.toLowerCase());
+  const legacy = parts.filter((x) => !CATEGORIES.some((c) => c.toLowerCase() === x.toLowerCase()));
+  const toggle = (c: string) => onChange(CATEGORIES.filter((x) => (x === c ? !has(x) : has(x))).join(', '));
   return (
-    <div className="cat-picker" role="radiogroup" aria-label="Kategori">
+    <div className="cat-picker" role="group" aria-label="Kategori">
       {CATEGORIES.map((c) => {
-        const on = c.toLowerCase() === cur.toLowerCase();
-        return <button key={c} type="button" role="radio" aria-checked={on} className={'cat-opt' + (on ? ' on' : '')} onClick={() => onChange(on ? '' : c)}>{c}</button>;
+        const on = has(c);
+        return <button key={c} type="button" aria-pressed={on} className={'cat-opt' + (on ? ' on' : '')} onClick={() => toggle(c)}>{c}</button>;
       })}
-      {legacy && <span className="cat-legacy" title="Kategori lama, pilih salah satu di kiri">{cur}</span>}
+      {legacy.length > 0 && <span className="cat-legacy" title="Kategori lama, pilih yang baru di kiri">{legacy.join(', ')}</span>}
     </div>
   );
 }
