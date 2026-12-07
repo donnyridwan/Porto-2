@@ -238,5 +238,4 @@ export const PERSON_SCHEMA = {
   address: { '@type': 'PostalAddress', addressCountry: 'ID' },
 };
 
-export const FAVICON = 'assets/tk4OTZZb4y8OqHjOrqBlfXROSPA.avif';
 export const OG_IMAGE = 'assets/dihCTVOBfjWWbfP8lTJXIkOTs.avif';

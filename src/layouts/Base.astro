@@ -4,7 +4,7 @@ import '@fontsource-variable/manrope';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { FAVICON, OG_IMAGE, PERSON_SCHEMA, SITE_URL } from '../data/site';
+import { OG_IMAGE, PERSON_SCHEMA, SITE_URL } from '../data/site';
 import { url } from '../lib/paths';
 
 interface Props {
@@ -34,8 +34,13 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === '1';   // preview builds must
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
-  <link rel="icon" href={url(FAVICON)} />
-  <link rel="apple-touch-icon" href={url(FAVICON)} />
+  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  <link rel="icon" href={url('favicon-48.png')} sizes="48x48" type="image/png" />
+  <link rel="icon" href={url('favicon-32.png')} sizes="32x32" type="image/png" />
+  <link rel="icon" href={url('favicon-16.png')} sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+  <link rel="manifest" href={url('site.webmanifest')} />
+  <meta name="theme-color" content="#0A0A0A" />
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   <script is:inline>
     // start states for the motion script (hidden until it runs; dropped after 3s if it never does)

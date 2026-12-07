@@ -55,7 +55,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav { pointer-events: none; } .nav-bar, .nav-menu { pointer-events: auto; }
 .nav-blur { position: absolute; inset: 0; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, transparent, #000); -webkit-mask-image: linear-gradient(to top, transparent, #000); pointer-events: none; }
 .nav-bar { position: relative; height: 70px; max-width: 520px; display: flex; align-items: center; gap: 20px; padding: 0 var(--side); }
-.nav-logo { font: 600 19.2px/1.2 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
+.nav-logo { display: inline-flex; color: var(--black); }
+.nav-logo svg { height: 26px; width: auto; display: block; }
 .nav-links { flex: 1; display: flex; justify-content: flex-end; gap: 6px; }
 .nav-link { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; color: var(--text); }
 .nav-link .br { opacity: 0; transition: opacity .25s var(--ease), transform .25s var(--ease); color: var(--muted); font-weight: 400; }

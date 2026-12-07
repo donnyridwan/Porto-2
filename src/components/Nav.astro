@@ -1,5 +1,6 @@
 ---
-import { LOGO, NAV } from '../data/site';
+import { NAV } from '../data/site';
+import Logo from './Logo.astro';
 import { url } from '../lib/paths';
 interface Props { current?: string; }
 const { current } = Astro.props;
@@ -7,7 +8,7 @@ const { current } = Astro.props;
 <header class="nav" data-nav>
   <div class="nav-blur"></div>
   <div class="nav-bar">
-    <a class="nav-logo" href={url('index.html')}>{LOGO}</a>
+    <a class="nav-logo" href={url('index.html')} aria-label="donny, home"><Logo /></a>
     <nav class="nav-links t-nav" aria-label="Main">
       {NAV.map((n) => (
         <a class="nav-link" href={url(n.href)} aria-current={current === n.href ? 'page' : undefined}>
