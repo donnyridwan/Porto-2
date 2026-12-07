@@ -164,6 +164,20 @@ export const SERVICES = [
 
 export const ABOUT_IMAGE = { src: 'assets/VU60jWpaqvGEgb1WwvYYGfnUPM.avif', alt: 'Portrait of Donny Ridwan' };
 
+// About: photo board of talks and events (replaces the video). Five photos, in board order:
+// back-left, front-left, centre (on top), back-right, front-right. Photos are cropped to 4:3.
+export const MOMENTS = {
+  label: 'Speaking',
+  stat: '6+ events · 422+ people',
+  items: [
+    { src: 'assets/EU0e4k2UvOWdh9yuLre8tYKwlqY.avif', title: 'Event title', date: 'Jan 2026', alt: 'Donny speaking at an event' },
+    { src: 'assets/tfsxehVgfNQ7YsAF744gwIh4LUA.avif', title: 'Event title', date: 'Jan 2026', alt: 'Donny speaking at an event' },
+    { src: 'assets/2cYs6XdN76PJd7ZFmKzOwBhwNA.avif', title: 'Event title', date: 'Jun 2026', alt: 'Donny speaking at an event' },
+    { src: 'assets/pjxI5M0LWPFJAo2Vcwx6EsJ4JQ.avif', title: 'Event title', date: 'Apr 2026', alt: 'Donny speaking at an event' },
+    { src: 'assets/Lz5HvNlsTCijXrOwyKlbXSRvFGc.avif', title: 'Event title', date: 'Jan 2026', alt: 'Donny speaking at an event' },
+  ],
+};
+
 export const EXPERIENCE = [
   {
     company: 'Gandaria Studio', role: 'Senior Product Designer (Part-time)', place: 'Semarang, Indonesia', dates: 'Feb 2024 – Present',

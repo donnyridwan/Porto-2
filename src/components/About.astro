@@ -1,16 +1,22 @@
 ---
 import SectionHead from './SectionHead.astro';
-import Icon from './Icon.astro';
-import { ABOUT_IMAGE, SECTIONS } from '../data/site';
+import { MOMENTS, SECTIONS } from '../data/site';
 import { url, srcset } from '../lib/paths';
 const s = SECTIONS.about;
 ---
 <section class="section" id="about">
   <SectionHead label={s.label} title={s.title} intro={s.intro} />
   <div class="section-list">
-    <div class="about-media" data-reveal>
-      <img src={url(ABOUT_IMAGE.src)} srcset={srcset(ABOUT_IMAGE.src)} sizes="(min-width: 1200px) 660px, 100vw" alt={ABOUT_IMAGE.alt} loading="lazy" decoding="async" data-zoom />
-      <span class="play" aria-hidden="true"><Icon name="play" /></span>
-    </div>
+    <figure class="moments" data-reveal>
+      <figcaption class="moments-head t-small"><span>{MOMENTS.label}</span><span>{MOMENTS.stat}</span></figcaption>
+      <ul class="board" data-board>
+        {MOMENTS.items.map((m) => (
+          <li class="snap">
+            <img src={url(m.src)} srcset={srcset(m.src)} sizes="(min-width: 1200px) 280px, (min-width: 810px) 40vw, 70vw" alt={m.alt} loading="lazy" decoding="async" />
+            <p class="snap-cap"><span class="snap-title">{m.title}</span><span class="snap-date">{m.date}</span></p>
+          </li>
+        ))}
+      </ul>
+    </figure>
   </div>
 </section>
