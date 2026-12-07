@@ -8,7 +8,7 @@ const { label, title, intro } = Astro.props;
   <div class="section-text">
     <div class="head-row">
       <h2 class="t-h2" data-reveal>{title}</h2>
-      {intro && <p class="t-body" data-reveal>{intro}</p>}
+      {Astro.slots.has('aside') ? <slot name="aside" /> : intro && <p class="t-body" data-reveal>{intro}</p>}
     </div>
   </div>
 </div>

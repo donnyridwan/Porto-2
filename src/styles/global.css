@@ -149,6 +149,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .page-projects .logo--aksantara img { width: 40px; height: 40px; }
 }
 
+/* ---------- category filter (Projects page) ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { height: 32px; padding: 0 14px; border-radius: 1200px; background: var(--white); color: var(--text); font: 500 14px/1 var(--font-sans); letter-spacing: -0.01em; white-space: nowrap; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.chip:hover { color: var(--black); }
+.chip[aria-pressed="true"] { background: var(--black); color: var(--white); }
+.chip:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+.card[hidden] { display: none; }
+@media (min-width: 1200px) {
+  .page-projects .head-row > .filters { flex: 0 1 auto; max-width: 440px; justify-content: flex-end; }
+}
+@media (max-width: 809.98px) {
+  /* phones: one scrollable row instead of several wrapped rows */
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+}
+
 /* ---------- teams ---------- */
 .logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
 .logo { height: 80px; display: flex; align-items: center; justify-content: center; background: var(--white); border-radius: var(--radius); }

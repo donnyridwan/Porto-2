@@ -28,11 +28,12 @@ if (reduce) {
   let frame = 0;
   const flush = () => {
     frame = 0;
-    const batch = queue.sort((a, b) => {
+    const batch = queue.filter((u) => !u.dataset.shown).sort((a, b) => {
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       return ra.top - rb.top || ra.left - rb.left;
     });
     queue = [];
+    batch.forEach((u) => (u.dataset.shown = '1'));
     animate(batch, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, ease: EASE, delay: stagger(0.07) });
   };
   units.forEach((u) => inView(u, () => {
@@ -67,6 +68,35 @@ if (reduce) {
     join(true);
     return () => join(false);
   });
+}
+
+// Projects page: category chips. Cards outside the chosen category fade out and leave the grid; the rest settle in.
+const chips = all('.filters [data-filter]');
+const cards = all('.cards [data-category]');
+if (chips.length && cards.length) {
+  const norm = (v: string) => v.trim().toLowerCase();
+  const apply = (value: string, instant = false) => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(norm(c.dataset.filter || '') === norm(value))));
+    const keep = (c: HTMLElement) => !value || norm(c.dataset.category || '') === norm(value);
+    const out = cards.filter((c) => !c.hidden && !keep(c));
+    const into = cards.filter((c) => c.hidden && keep(c));
+    const swap = () => {
+      out.forEach((c) => (c.hidden = true));
+      if (instant) { into.forEach((c) => (c.hidden = false)); return; }   // first paint: the scroll reveal animates them
+      into.forEach((c) => { c.hidden = false; c.dataset.shown = '1'; });
+      if (reduce) { into.forEach((c) => { c.style.opacity = '1'; c.style.transform = 'none'; }); return; }
+      if (into.length) animate(into, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, ease: EASE, delay: stagger(0.05) });
+    };
+    if (instant || reduce || !out.length) swap();
+    else { animate(out, { opacity: 0, y: 8 }, { duration: 0.2, ease: EASE }); setTimeout(swap, 220); }   // a timer, not .then: an overlapping reveal can cancel the fade
+    // keep the choice in the address bar so a filtered view can be shared (?category=...)
+    const u = new URL(location.href);
+    if (value) u.searchParams.set('category', value); else u.searchParams.delete('category');
+    history.replaceState(null, '', u);
+  };
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter || '')));
+  const initial = new URL(location.href).searchParams.get('category');
+  if (initial && chips.some((c) => norm(c.dataset.filter || '') === norm(initial))) apply(initial, true);
 }
 
 // smooth scrolling (anchor links included)

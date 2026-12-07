@@ -4,7 +4,7 @@ import { url, srcset } from '../lib/paths';
 interface Props { project: Project; eager?: boolean; }
 const { project: p, eager } = Astro.props;
 ---
-<a class="card" href={url(`projects/${p.slug}.html`)} data-reveal data-card>
+<a class="card" href={url(`projects/${p.slug}.html`)} data-reveal data-card data-category={(p.category || '').trim()}>
   <div class="card-media">
     {p.cover && <img src={url(p.cover)} srcset={srcset(p.cover)} sizes="(min-width: 1200px) 660px, (min-width: 810px) 45vw, 100vw" alt={p.title} loading={eager ? 'eager' : 'lazy'} decoding="async" data-zoom />}
   </div>

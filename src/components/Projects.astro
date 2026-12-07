@@ -3,13 +3,26 @@ import SectionHead from './SectionHead.astro';
 import ProjectCard from './ProjectCard.astro';
 import { SECTIONS } from '../data/site';
 import { getProjects } from '../lib/projects';
-interface Props { layout?: 'list' | 'grid'; featuredOnly?: boolean; }
-const { layout = 'list', featuredOnly = false } = Astro.props;
+interface Props { layout?: 'list' | 'grid'; featuredOnly?: boolean; filter?: boolean; }
+const { layout = 'list', featuredOnly = false, filter = false } = Astro.props;
 const projects = (await getProjects()).filter((p) => !featuredOnly || p.featured !== false);
 const s = SECTIONS.projects;
+// category chips: one per distinct category in the CMS (trimmed, first spelling wins), in project order
+const categories: string[] = [];
+for (const p of projects) {
+  const c = (p.category || '').trim();
+  if (c && !categories.some((x) => x.toLowerCase() === c.toLowerCase())) categories.push(c);
+}
 ---
 <section class="section" id="projects">
-  <SectionHead label={s.label} title={s.title} intro={s.intro} />
+  <SectionHead label={s.label} title={s.title} intro={s.intro}>
+    {filter && categories.length > 1 && (
+      <div class="filters" role="group" aria-label="Filter projects by category" slot="aside" data-reveal>
+        <button class="chip" type="button" aria-pressed="true" data-filter="">All</button>
+        {categories.map((c) => <button class="chip" type="button" aria-pressed="false" data-filter={c}>{c}</button>)}
+      </div>
+    )}
+  </SectionHead>
   <div class="section-list">
     <div class:list={['cards', `cards--${layout}`]}>
       {projects.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
