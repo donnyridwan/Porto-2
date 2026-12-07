@@ -12,7 +12,7 @@ const s = SECTIONS.about;
         {MOMENTS.items.map((m) => (
           <li class="snap">
             <img src={url(m.src)} srcset={srcset(m.src)} sizes="(min-width: 1200px) 280px, (min-width: 810px) 40vw, 70vw" alt={m.alt} loading="lazy" decoding="async" />
-            <p class="snap-cap">{m.title && <span class="snap-title">{m.title}</span>}{m.date && <span class="snap-date">{m.date}</span>}</p>
+            {(m.title || m.date) && <p class="snap-cap">{m.title && <span class="snap-title">{m.title}</span>}{m.date && <span class="snap-date">{m.date}</span>}</p>}
           </li>
         ))}
       </ul>
