@@ -44,6 +44,15 @@ if (reduce) {
   // 3) project photos settle from a slight zoom
   all('[data-zoom]').forEach((img) => inView(img, () => { animate(img, { scale: [1.12, 1] }, { duration: 1.4, ease: EASE }); }));
 
+  // about board: the snaps are dealt onto the desk one after another (CSS keeps each one's tilt)
+  all('[data-board]').forEach((board) => {
+    const snaps = all('.snap', board);
+    snaps.forEach((n) => (n.style.opacity = '0'));
+    inView(board, () => {
+      animate(snaps, { opacity: [0, 1], y: [36, 0], scale: [0.94, 1] }, { duration: 0.7, ease: EASE, delay: stagger(0.09, { startDelay: 0.15 }) });
+    }, { margin: '0px 0px -10% 0px' });
+  });
+
   // 4) hover: photos ease in a touch, logo tiles lift 2px, process cards join into one
   hover('[data-card]', (card) => {
     const img = card.querySelector('img');

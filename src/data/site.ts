@@ -164,6 +164,19 @@ export const SERVICES = [
 
 export const ABOUT_IMAGE = { src: 'assets/VU60jWpaqvGEgb1WwvYYGfnUPM.avif', alt: 'Portrait of Donny Ridwan' };
 
+// About: photo board of moments (replaces the video). Five photos, in board order:
+// back-left, front-left, centre (on top), back-right, front-right. Photos are cropped to 4:3.
+// title and date are optional: an empty caption keeps the white polaroid strip.
+export const MOMENTS = {
+  items: [
+    { src: 'assets/moment-tree.webp', title: '', date: '', alt: 'Donny hanging from a tree branch in the forest' },
+    { src: 'assets/moment-beach.webp', title: '', date: '', alt: 'Donny with friends on the beach at night' },
+    { src: 'assets/moment-helmet.webp', title: '', date: '', alt: 'Donny in a white full-face helmet' },
+    { src: 'assets/moment-cat.webp', title: '', date: '', alt: 'Donny holding a grey cat' },
+    { src: 'assets/moment-expo.webp', title: '', date: '', alt: 'Donny and classmates at the 2024 final project expo' },
+  ],
+};
+
 export const EXPERIENCE = [
   {
     company: 'Gandaria Studio', role: 'Senior Product Designer (Part-time)', place: 'Semarang, Indonesia', dates: 'Feb 2024 – Present',
