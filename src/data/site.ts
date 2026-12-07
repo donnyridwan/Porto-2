@@ -167,8 +167,6 @@ export const ABOUT_IMAGE = { src: 'assets/VU60jWpaqvGEgb1WwvYYGfnUPM.avif', alt:
 // About: photo board of talks and events (replaces the video). Five photos, in board order:
 // back-left, front-left, centre (on top), back-right, front-right. Photos are cropped to 4:3.
 export const MOMENTS = {
-  label: 'Speaking',
-  stat: '6+ events · 422+ people',
   items: [
     { src: 'assets/EU0e4k2UvOWdh9yuLre8tYKwlqY.avif', title: 'Event title', date: 'Jan 2026', alt: 'Donny speaking at an event' },
     { src: 'assets/tfsxehVgfNQ7YsAF744gwIh4LUA.avif', title: 'Event title', date: 'Jan 2026', alt: 'Donny speaking at an event' },
