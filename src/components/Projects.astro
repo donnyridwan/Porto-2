@@ -7,12 +7,16 @@ interface Props { layout?: 'list' | 'grid'; featuredOnly?: boolean; filter?: boo
 const { layout = 'list', featuredOnly = false, filter = false } = Astro.props;
 const projects = (await getProjects()).filter((p) => !featuredOnly || p.featured !== false);
 const s = SECTIONS.projects;
-// category chips: one per distinct category in the CMS (trimmed, first spelling wins), in project order
+// category chips: one per distinct category in the CMS (trimmed, first spelling wins)
 const categories: string[] = [];
 for (const p of projects) {
   const c = (p.category || '').trim();
   if (c && !categories.some((x) => x.toLowerCase() === c.toLowerCase())) categories.push(c);
 }
+// the CMS offers Design / Development / Shopify: those come first in that order, anything older after
+const ORDER = ['design', 'development', 'shopify'];
+const rank = (c: string) => { const i = ORDER.indexOf(c.toLowerCase()); return i < 0 ? ORDER.length : i; };
+categories.sort((a, b) => rank(a) - rank(b));
 ---
 <section class="section" id="projects">
   <SectionHead label={s.label} title={s.title} intro={s.intro}>

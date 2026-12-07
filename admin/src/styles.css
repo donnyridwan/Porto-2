@@ -99,6 +99,12 @@ a { color: inherit; }
 .prop-input:hover { background: var(--hover); }
 .prop-input:focus { background: #fff; box-shadow: 0 0 0 1px rgba(35, 131, 226, .5), 0 0 0 4px rgba(35, 131, 226, .12); }
 .prop-input::placeholder { color: #c1c0bd; }
+.cat-picker { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 8px; min-width: 0; }
+.cat-opt { border: 0; cursor: pointer; font: inherit; font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 999px; background: rgba(0,0,0,.05); color: #55534e; transition: background-color .15s, color .15s; }
+.cat-opt:hover { background: rgba(0,0,0,.09); color: #37352f; }
+.cat-opt.on { background: #37352f; color: #fff; }
+.cat-opt:focus-visible { outline: 2px solid rgba(35,131,226,.6); outline-offset: 2px; }
+.cat-legacy { font-size: 12px; color: #9b9a97; text-decoration: line-through; }
 .prop-input.invalid { box-shadow: 0 0 0 1px var(--red); }
 .slug-field { flex: 1; display: flex; align-items: center; gap: 2px; padding-left: 8px; font-size: 13px; }
 .slug-field .prop-input { padding-left: 2px; padding-right: 2px; flex: 0 1 auto; field-sizing: content; min-width: 40px; }

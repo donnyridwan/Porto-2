@@ -234,8 +234,25 @@ function Sidebar({ ws, activeId, onSelect, onAdd, onRemove, onMove, onLogout }: 
   );
 }
 
+// the site's Projects filter shows these, in this order
+const CATEGORIES = ['Design', 'Development', 'Shopify'];
+
+function CategoryPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const cur = value.trim();
+  const legacy = cur && !CATEGORIES.some((c) => c.toLowerCase() === cur.toLowerCase());
+  return (
+    <div className="cat-picker" role="radiogroup" aria-label="Kategori">
+      {CATEGORIES.map((c) => {
+        const on = c.toLowerCase() === cur.toLowerCase();
+        return <button key={c} type="button" role="radio" aria-checked={on} className={'cat-opt' + (on ? ' on' : '')} onClick={() => onChange(on ? '' : c)}>{c}</button>;
+      })}
+      {legacy && <span className="cat-legacy" title="Kategori lama, pilih salah satu di kiri">{cur}</span>}
+    </div>
+  );
+}
+
 const FIELDS: { key: keyof Project; label: string; icon: string; placeholder: string; multiline?: boolean }[] = [
-  { key: 'category', label: 'Kategori', icon: '🏷️', placeholder: 'mis. SaaS / Product Design' },
+  { key: 'category', label: 'Kategori', icon: '🏷️', placeholder: '' },
   { key: 'client', label: 'Client', icon: '🏢', placeholder: 'Nama client atau perusahaan' },
   { key: 'year', label: 'Year', icon: '📅', placeholder: '2025' },
   { key: 'industry', label: 'Industry', icon: '🧭', placeholder: 'mis. Fintech' },
@@ -272,7 +289,9 @@ function ProjectPage({ item, items, onMeta, onBody, upload }: {
           {FIELDS.map((f) => (
             <div className="prop" key={f.key}>
               <div className="prop-label"><span>{f.icon}</span>{f.label}</div>
-              {f.multiline
+              {f.key === 'category'
+                ? <CategoryPicker value={String(p.category ?? '')} onChange={(v) => set('category', v)} />
+                : f.multiline
                 ? <AutoTextarea className="prop-input" value={String(p[f.key])} placeholder={f.placeholder} onChange={(v) => set(f.key, v as never)} />
                 : <input className="prop-input" value={String(p[f.key])} placeholder={f.placeholder} onChange={(e) => set(f.key, e.target.value as never)} />}
             </div>

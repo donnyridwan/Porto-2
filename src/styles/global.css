@@ -51,6 +51,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- nav ---------- */
 .nav { position: fixed; inset: 0 0 auto; height: 70px; z-index: 10; }
+/* the bar spans the page but only its own links take clicks: what scrolls underneath stays clickable */
+.nav { pointer-events: none; } .nav-bar, .nav-menu { pointer-events: auto; }
 .nav-blur { position: absolute; inset: 0; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, transparent, #000); -webkit-mask-image: linear-gradient(to top, transparent, #000); pointer-events: none; }
 .nav-bar { position: relative; height: 70px; max-width: 520px; display: flex; align-items: center; gap: 20px; padding: 0 var(--side); }
 .nav-logo { font: 600 19.2px/1.2 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
@@ -64,7 +66,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav-toggle span:first-child { top: 8px; } .nav-toggle span:last-child { top: 14px; }
 .nav-menu { display: none; }
 @media (max-width: 809.98px) {
-  .nav { background: var(--white); }
+  .nav { background: var(--white); pointer-events: auto; }
   .nav-blur, .nav-links { display: none; }
   .nav-bar { max-width: none; }
   .nav-toggle { display: block; }
