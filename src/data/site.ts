@@ -171,7 +171,7 @@ export const MOMENTS = {
   items: [
     { src: 'assets/moment-tree.webp', title: '', date: '', alt: 'Donny hanging from a tree branch in the forest' },
     { src: 'assets/moment-beach.webp', title: '', date: '', alt: 'Donny with friends on the beach at night' },
-    { src: 'assets/moment-cat.webp', title: '', date: '', alt: 'Donny holding a grey cat' },
+    { src: 'assets/moment-cat2.webp', title: '', date: '', alt: 'Donny holding a grey cat' },
     { src: 'assets/moment-helmet.webp', title: '', date: '', alt: 'Donny in a white full-face helmet' },
     { src: 'assets/moment-expo.webp', title: '', date: '', alt: 'Donny and classmates at the 2024 final project expo' },
   ],
