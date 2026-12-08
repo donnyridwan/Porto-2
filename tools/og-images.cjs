@@ -1,5 +1,5 @@
-// Open Graph images (1200x630 PNG) for the main pages: logo, the page headline, two photo snaps.
-// Run after changing a headline or the logo:  node tools/og-images.cjs   ->  public/og/<page>.png
+// Open Graph images (1200x630 PNG) for the main pages: logo, a short headline (centered), two photo snaps.
+// Run after changing the copy below or the logo:  node tools/og-images.cjs   ->  public/og/<page>.png
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -8,7 +8,16 @@ const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
 const site = fs.readFileSync(path.join(root, 'src/data/site.ts'), 'utf8');
 const pagesBlock = site.slice(site.indexOf('export const PAGES'), site.indexOf('};', site.indexOf('export const PAGES')));
-const pages = [...pagesBlock.matchAll(/^\s{2}(\w+): \{[\s\S]*?headline: (['"])(.*?)\2/gm)].map((m) => ({ key: m[1], headline: m[3] }));
+// Share-card copy: shorter than the page headline, and never repeats the "Design Engineer" line under it.
+// A page without an entry here falls back to its headline from site.ts.
+const COPY = {
+  index: 'I design products and ship them in code.',
+  projects: 'Selected work, from Figma to production.',
+  services: 'Design and front-end, with no handoff gap.',
+  about: 'A designer who writes the code too.',
+  contact: "Got a product to build? Let's talk.",
+};
+const pages = [...pagesBlock.matchAll(/^\s{2}(\w+): \{[\s\S]*?headline: (['"])(.*?)\2/gm)].map((m) => ({ key: m[1], headline: COPY[m[1]] || m[3] }));
 
 const file = (p) => 'file://' + path.join(root, p);
 const logo = fs.readFileSync(path.join(root, 'public/logo.svg'), 'utf8').replace('<svg ', '<svg class="logo" ');
@@ -22,7 +31,7 @@ const html = (headline) => `<!doctype html><html><head><meta charset="utf-8"><st
 body { width: 1200px; height: 630px; display: flex; background: #f4f4f4; font-family: Inter; -webkit-font-smoothing: antialiased; overflow: hidden; }
 .left { width: 640px; height: 100%; background: #fff; padding: 56px 64px; display: flex; flex-direction: column; }
 .logo { height: 40px; width: auto; display: block; align-self: flex-start; }
-h1 { margin: auto 0 0; font: 600 58px/1.12 Manrope; letter-spacing: -0.03em; color: #000; text-wrap: balance; }
+h1 { margin: auto 0; font: 600 60px/1.1 Manrope; letter-spacing: -0.03em; color: #000; text-wrap: balance; }
 .meta { margin-top: 28px; display: flex; justify-content: space-between; font: 500 20px/1 Inter; letter-spacing: -0.02em; color: #8a8a8a; }
 .meta b { color: #111; font-weight: 500; }
 .right { position: relative; flex: 1; }
