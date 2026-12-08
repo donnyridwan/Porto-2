@@ -67,11 +67,16 @@ if (reduce) {
   hover('[data-join]', (step) => {
     const [top, bottom] = Array.from(step.children) as HTMLElement[];
     if (!top || !bottom) return;
+    // the top card grows into the gap as it closes, so the footer stays where it is
+    // measured once, at rest: a re-hover mid-animation would read an in-between size
+    step.dataset.gap ??= String(parseFloat(getComputedStyle(step).rowGap) || 0);
+    top.dataset.h ??= String(top.offsetHeight);
+    const gap = Number(step.dataset.gap), h = Number(top.dataset.h);
     const join = (on: boolean) => {
       const o = { duration: 0.45, ease: EASE };
       const r = on ? '0px' : '20px';
-      animate(step, { gap: on ? '0px' : '6px' }, o);
-      animate(top, { borderBottomLeftRadius: r, borderBottomRightRadius: r }, o);
+      animate(step, { gap: on ? '0px' : `${gap}px` }, o);
+      animate(top, { height: `${on ? h + gap : h}px`, borderBottomLeftRadius: r, borderBottomRightRadius: r }, o);
       animate(bottom, { borderTopLeftRadius: r, borderTopRightRadius: r }, o);
     };
     join(true);
