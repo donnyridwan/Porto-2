@@ -34,6 +34,14 @@ Environment (Vercel project *porto-2*): `DATABASE_URL` (Neon), `CMS_SECRET`, `CL
 | `admin/` | The CMS front end (Vite + React + BlockNote), served at `/admin/` |
 | `tools/` | `figma-export*.cjs` (snapshot pages/admin for Figma's html_to_figma), `serve.mjs` (static file server) |
 
+## SEO
+
+- `/sitemap.xml` and `/robots.txt` are endpoints (`src/pages/*.ts`): the sitemap lists the pages and every CMS project with its
+  last publish date; robots.txt closes `/admin/` and `/api/`, and the whole site on Vercel preview deploys (pages there are `noindex` too).
+- Meta and Open Graph tags are set in `src/layouts/Base.astro`. Share images are 1200x630: `public/og/<page>.png` for the main pages
+  (regenerate with `node tools/og-images.cjs` after changing a headline or the logo); project pages use their Cloudinary cover,
+  cut to 1200x630 JPEG on the fly.
+
 ## Motion
 
 Calm and short: the headline sharpens in per character on load, then the panel copy rises in; on scroll every

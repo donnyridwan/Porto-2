@@ -5,7 +5,7 @@ import Contact from '../components/Contact.astro';
 import { PAGES } from '../data/site';
 const m = PAGES.contact;
 ---
-<Base title={m.title} description={m.description} path="contact.html" current="contact.html" bodyClass="page-contact">
+<Base title={m.title} description={m.description} path="contact.html" current="contact.html" ogImage="og/contact.png" bodyClass="page-contact">
   <HeroPanel slot="left" headline={m.headline} />
   <div class="right-inner">
     <Contact />

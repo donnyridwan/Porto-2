@@ -6,7 +6,7 @@ import Process from '../components/Process.astro';
 import { PAGES } from '../data/site';
 const m = PAGES.services;
 ---
-<Base title={m.title} description={m.description} path="services.html" current="services.html" bodyClass="page-services">
+<Base title={m.title} description={m.description} path="services.html" current="services.html" ogImage="og/services.png" bodyClass="page-services">
   <HeroPanel slot="left" headline={m.headline} />
   <div class="right-inner">
     <Services />

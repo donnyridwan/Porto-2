@@ -4,7 +4,7 @@ import Headline from '../../components/Headline.astro';
 import Button from '../../components/Button.astro';
 import { getBody, getProjects, metaDescription } from '../../lib/projects';
 import type { Project } from '../../lib/projects';
-import { NAME } from '../../data/site';
+import { FULL_NAME, NAME, OG_IMAGE, SITE_URL } from '../../data/site';
 import { url, srcset } from '../../lib/paths';
 
 const rawSlug = Astro.params.slug || '';
@@ -26,9 +26,34 @@ const asLink = (v: string) => {
   try { return { href, text: new URL(href).hostname.replace(/^www\./, '') }; } catch { return null; }
 };
 const body = await getBody(p);
+// share image: the cover cut to 1200x630 JPEG by Cloudinary (link previews don't read WebP/AVIF everywhere);
+// a local cover can't be resized on the fly, so the site's default card is used instead
+const ogImage = /^https:\/\/res\.cloudinary\.com\/.+\/image\/upload\//.test(p.cover || '')
+  ? p.cover!.replace('/image/upload/', '/image/upload/c_fill,w_1200,h_630,g_auto,f_jpg,q_auto/')
+  : OG_IMAGE;
+const pageUrl = `${SITE_URL}projects/${p.slug}.html`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork', '@id': pageUrl + '#work', name: p.title, url: pageUrl, description: metaDescription(p.summary || '', 300),
+      ...(p.cover ? { image: /^https?:/.test(p.cover) ? p.cover : SITE_URL + p.cover } : {}),
+      ...(p.category ? { genre: p.category } : {}),
+      ...(/^\d{4}$/.test((p.year || '').trim()) ? { dateCreated: p.year!.trim() } : {}),
+      creator: { '@type': 'Person', name: FULL_NAME, url: SITE_URL },
+    },
+    {
+      '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: SITE_URL + 'projects.html' },
+        { '@type': 'ListItem', position: 3, name: p.title, item: pageUrl },
+      ],
+    },
+  ],
+};
 ---
 <Base title={`${p.title} | ${NAME}`} description={metaDescription(p.summary || '')} path={`projects/${p.slug}.html`}
-      bodyClass="page-detail" ogImage={p.cover}>
+      bodyClass="page-detail" ogImage={ogImage} ogImageAlt={`${p.title}, a project by ${NAME}`} ogType="article" schema={schema}>
   <Fragment slot="left">
     <Headline text={p.title} />
     {facts.length > 0 && <dl class="facts">

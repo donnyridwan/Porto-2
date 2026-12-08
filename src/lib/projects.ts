@@ -10,6 +10,7 @@ export interface Project {
   industry?: string; result?: string; summary?: string; featured?: boolean;
   extra?: { label: string; value: string }[];   // custom properties from the CMS
   blocks?: unknown[]; body_html?: string;
+  updated?: string;   // ISO time of the last CMS publish (sitemap lastmod)
 }
 
 const CONTENT = process.env.CONTENT_DIR || path.join(process.cwd(), 'content');   // CONTENT_DIR: build from another checkout (tests)
@@ -20,7 +21,7 @@ export async function getProjects(): Promise<Project[]> {
     await ensureSchema();
     const sql = getSql();
     const rows = await sql`
-      SELECT slug, title, category, cover, client, year, industry, result, summary, featured, blocks, body_html, extra
+      SELECT slug, title, category, cover, client, year, industry, result, summary, featured, blocks, body_html, extra, updated_at
       FROM projects
       ORDER BY position ASC
     `;
@@ -38,6 +39,7 @@ export async function getProjects(): Promise<Project[]> {
       extra: Array.isArray(r.extra) ? r.extra.map((x: any) => ({ label: String(x?.label ?? ''), value: String(x?.value ?? '') })) : [],
       blocks: Array.isArray(r.blocks) ? r.blocks : [],
       body_html: r.body_html ? String(r.body_html) : '',
+      updated: r.updated_at ? new Date(r.updated_at as string).toISOString() : undefined,
     }));
   }
   return JSON.parse(fs.readFileSync(path.join(CONTENT, 'projects.json'), 'utf8')).projects;
