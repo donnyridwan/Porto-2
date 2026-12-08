@@ -17,8 +17,9 @@ const canonical = SITE_URL + path;
 const image = /^https?:\/\//.test(ogImage) ? ogImage : SITE_URL + ogImage;
 const imageType = /\.png(\?|$)/i.test(image) ? 'image/png' : /\.(jpe?g)(\?|$)|\/f_jpg/i.test(image) ? 'image/jpeg' : undefined;
 const imageAlt = ogImageAlt || title;
-// preview deploys (and PUBLIC_NOINDEX builds) must not compete with the live site
-const noindex = import.meta.env.PUBLIC_NOINDEX === '1' || process.env.VERCEL_ENV === 'preview';
+// only the live domain is indexed: preview deploys, other addresses (*.vercel.app) and PUBLIC_NOINDEX builds are not
+const noindex = import.meta.env.PUBLIC_NOINDEX === '1' || process.env.VERCEL_ENV === 'preview'
+  || (process.env.VERCEL === '1' && Astro.url.host !== new URL(SITE_URL).host);
 ---
 <!doctype html>
 <html lang="en">

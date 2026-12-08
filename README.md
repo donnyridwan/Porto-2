@@ -1,6 +1,6 @@
 # Donny Ridwan, Design Engineer portfolio
 
-Live: https://porto-2-theta.vercel.app/ (Vercel)
+Live: https://www.donnyridwan.my.id/ (Vercel; donnyridwan.my.id redirects to www)
 
 An [Astro](https://astro.build) site rendered on Vercel (`@astrojs/vercel`, `output: 'server'`) with a small CMS for the
 project case studies: projects live in Neon Postgres, uploads in Cloudinary.
@@ -51,7 +51,7 @@ Visitors with *reduce motion* get no animation.
 
 ## CMS (admin)
 
-Open **https://porto-2-theta.vercel.app/admin/** and sign in with the CMS username and password (stored in the
+Open **https://www.donnyridwan.my.id/admin/** and sign in with the CMS username and password (stored in the
 `cms_users` table). Edit projects with the Notion-style editor; **Publish** writes to Neon and the site shows the
 change on the next request (pages are rendered on demand, no rebuild needed).
 
@@ -61,5 +61,5 @@ Vercel deploys every push to `main` (project *porto-2*). GitHub Pages is no long
 
 ## Figma
 
-`node tools/figma-export.cjs https://porto-2-theta.vercel.app/ about.html 1440 about-1440.html` produces a self-contained HTML snapshot (media queries resolved, fonts and images inlined) for Figma's
+`node tools/figma-export.cjs https://www.donnyridwan.my.id/ about.html 1440 about-1440.html` produces a self-contained HTML snapshot (media queries resolved, fonts and images inlined) for Figma's
 `html_to_figma` import. Admin screens: `tools/figma-export-admin.cjs` (see its header).

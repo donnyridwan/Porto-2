@@ -4,7 +4,7 @@ import vercel from '@astrojs/vercel';
 
 // Served on Vercel at the domain root. Old *.html URLs are mapped in src/middleware.ts.
 export default defineConfig({
-  site: 'https://porto-2-theta.vercel.app',
+  site: 'https://www.donnyridwan.my.id',
   base: process.env.BASE || '/',
   output: 'server',
   adapter: vercel(),
