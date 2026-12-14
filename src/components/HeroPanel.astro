@@ -3,6 +3,7 @@ import Headline from './Headline.astro';
 import Intro from './Intro.astro';
 import Button from './Button.astro';
 import { url } from '../lib/paths';
+import { CV_FILE } from '../data/site';
 interface Props { headline: string; }
 const { headline } = Astro.props;
 ---
@@ -10,5 +11,8 @@ const { headline } = Astro.props;
 <div class="hero-spacer"></div>
 <div class="hero-bottom">
   <Intro />
-  <Button href={url('contact.html')} label="Let's Talk" />
+  <div class="hero-actions">
+    <Button href={url('contact.html')} label="Let's Talk" />
+    <Button href={url(CV_FILE)} label="Download CV" variant="secondary" download="Donny-Ridwan-Setiawan-CV.pdf" />
+  </div>
 </div>
