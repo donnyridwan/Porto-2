@@ -1,10 +1,10 @@
 ---
-// primary: black pill with a white dot. secondary: outlined pill; with `download`, the dot becomes a down arrow.
-interface Props { href: string; label: string; variant?: 'primary' | 'secondary'; download?: string | boolean; }
+// primary: black pill with a white dot. text: no pill, just an underlined label. With `download`, the dot becomes a down arrow.
+interface Props { href: string; label: string; variant?: 'primary' | 'text'; download?: string | boolean; }
 const { href, label, variant = 'primary', download } = Astro.props;
 ---
-<a class:list={['btn t-nav', { 'btn-secondary': variant === 'secondary' }]} href={href} download={download}>
-  {label}
+<a class:list={['btn t-nav', { 'btn-text': variant === 'text' }]} href={href} download={download}>
+  {variant === 'text' ? <span class="btn-label">{label}</span> : label}
   {download
     ? <svg class="btn-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 1.5v8M2.5 6 6 9.5 9.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
     : <span class="dot" aria-hidden="true"></span>}

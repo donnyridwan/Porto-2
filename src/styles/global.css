@@ -96,11 +96,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px; border-radius: 1200px; background: var(--black); color: var(--white); width: max-content; }
 .btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--white); transition: transform .3s var(--ease); }
 .btn:hover .dot { transform: scale(1.4); }
-.btn-secondary { background: var(--white); color: var(--black); box-shadow: inset 0 0 0 1px #d4d4d4; transition: box-shadow .2s var(--ease); }
-.btn-secondary:hover { box-shadow: inset 0 0 0 1px var(--black); }
+/* text button: no pill, just the label and its icon, underlined like the intro links */
+.btn-text { background: none; color: var(--black); padding: 0 4px; gap: 6px; }
+.btn-text .btn-label { border-bottom: 1px solid #b5b5b5; transition: border-color .2s; }
+.btn-text:hover .btn-label { border-bottom-color: var(--black); }
 .btn-icon { display: block; transition: transform .3s var(--ease); }
 .btn:hover .btn-icon { transform: translateY(2px); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 
 /* ---------- section ---------- */
 .section { display: flex; flex-direction: column; gap: 40px; scroll-margin-top: 80px; }
